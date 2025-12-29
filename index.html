@@ -1,0 +1,1908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1a1a2e">
+    <meta name="description" content="Donga Atta - Telugu Fun Party Game for Family & Friends">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Donga Atta">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <title>Donga Atta - దొంగ ఆట</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* THEME SYSTEM */
+        :root{--bg-primary:#0f0f1a;--bg-secondary:#1a1a2e;--bg-card:#16213e;--accent-primary:#e94560;--accent-secondary:#7b2cbf;--accent-green:#00d4aa;--accent-gold:#ffc107;--text-primary:#fff;--text-secondary:#a0a0b0;--text-muted:#6c6c7c;--border-color:#2a2a4a;--gradient-primary:linear-gradient(135deg,#e94560 0%,#7b2cbf 100%);--gradient-gold:linear-gradient(135deg,#ffc107 0%,#ff9800 100%)}
+        
+        /* Light Theme */
+        [data-theme="light"]{--bg-primary:#f5f5f5;--bg-secondary:#ffffff;--bg-card:#ffffff;--text-primary:#1a1a2e;--text-secondary:#555;--text-muted:#888;--border-color:#e0e0e0}
+        
+        /* Ocean Theme */
+        [data-theme="ocean"]{--bg-primary:#0a192f;--bg-secondary:#112240;--bg-card:#1d3557;--accent-primary:#00b4d8;--accent-secondary:#0077b6;--gradient-primary:linear-gradient(135deg,#00b4d8 0%,#0077b6 100%);--border-color:#233554}
+        
+        /* Forest Theme */
+        [data-theme="forest"]{--bg-primary:#1a2f1a;--bg-secondary:#2d4a2d;--bg-card:#3d5a3d;--accent-primary:#4ade80;--accent-secondary:#22c55e;--gradient-primary:linear-gradient(135deg,#4ade80 0%,#22c55e 100%);--border-color:#4a6a4a}
+        
+        /* Sunset Theme */
+        [data-theme="sunset"]{--bg-primary:#1f1135;--bg-secondary:#2d1b4e;--bg-card:#3d2a5c;--accent-primary:#f97316;--accent-secondary:#ea580c;--gradient-primary:linear-gradient(135deg,#f97316 0%,#ea580c 100%);--border-color:#4a3a6a}
+        
+        /* Royal Theme */
+        [data-theme="royal"]{--bg-primary:#1a1a2e;--bg-secondary:#252547;--bg-card:#2f2f5a;--accent-primary:#a855f7;--accent-secondary:#7c3aed;--gradient-primary:linear-gradient(135deg,#a855f7 0%,#7c3aed 100%);--border-color:#3a3a6a}
+
+        *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+        body{font-family:'Poppins',sans-serif;background:var(--bg-primary);color:var(--text-primary);min-height:100vh;transition:background .3s,color .3s}
+        .app{max-width:480px;margin:0 auto;min-height:100vh;padding:20px}
+        .screen{display:none;flex-direction:column;min-height:calc(100vh - 40px);animation:fadeIn .3s}
+        .screen.active{display:flex}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+        .header{text-align:center;padding:20px 0 30px}
+        .logo{font-size:2.5rem;font-weight:800;background:var(--gradient-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .tagline{color:var(--text-secondary);font-size:.9rem}
+        .btn{display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 24px;border:none;border-radius:16px;font-family:inherit;font-size:1rem;font-weight:600;cursor:pointer;width:100%;transition:all .2s}
+        .btn:active{transform:scale(.98)}
+        .btn-primary{background:var(--gradient-primary);color:#fff;box-shadow:0 4px 20px rgba(233,69,96,.3)}
+        .btn-primary:disabled{opacity:.5;cursor:not-allowed;transform:none}
+        .btn-secondary{background:var(--bg-card);color:var(--text-primary);border:1px solid var(--border-color)}
+        .btn-outline{background:transparent;color:var(--accent-primary);border:2px solid var(--accent-primary)}
+        .btn-gold{background:var(--gradient-gold);color:#000}
+        .btn-small{padding:10px 16px;font-size:.9rem}
+        .card{background:var(--bg-card);border-radius:20px;padding:24px;margin-bottom:16px;border:1px solid var(--border-color);transition:background .3s,border-color .3s}
+        .card-title{font-size:1.1rem;font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+        .card-title .subtitle{font-size:.75rem;font-weight:400;color:var(--text-muted);margin-left:auto}
+        .mode-card{cursor:pointer;position:relative;transition:all .3s;padding-right:50px}
+        .mode-card:hover,.mode-card:active{border-color:var(--accent-primary);transform:translateX(5px)}
+        .mode-card::after{content:'→';position:absolute;right:24px;top:50%;transform:translateY(-50%);font-size:1.5rem;color:var(--text-muted)}
+        .mode-description{color:var(--text-secondary);font-size:.85rem;margin-top:8px}
+        .input-field{width:100%;padding:14px 18px;background:var(--bg-secondary);border:2px solid var(--border-color);border-radius:12px;color:var(--text-primary);font-family:inherit;font-size:1rem;transition:border-color .2s}
+        .input-field:focus{outline:none;border-color:var(--accent-primary)}
+        .player-list{display:flex;flex-direction:column;gap:10px;max-height:300px;overflow-y:auto}
+        .player-item{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--bg-secondary);border-radius:12px;border:2px solid transparent;transition:all .2s}
+        .player-item.editable{cursor:pointer}
+        .player-item.editable:active{border-color:var(--accent-primary)}
+        .player-num{width:28px;height:28px;background:var(--gradient-primary);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:600;color:#fff}
+        .player-name{flex:1;font-weight:500}
+        .player-edit{color:var(--text-muted);font-size:.85rem}
+        .player-count-selector{display:flex;align-items:center;justify-content:center;gap:20px;padding:15px 0}
+        .count-btn{width:52px;height:52px;background:var(--bg-secondary);border:2px solid var(--border-color);border-radius:14px;color:var(--text-primary);font-size:1.6rem;cursor:pointer;transition:all .2s}
+        .count-btn:active{border-color:var(--accent-primary);background:rgba(233,69,96,.1)}
+        .count-value{font-size:3rem;font-weight:700;min-width:80px;text-align:center;color:var(--accent-gold)}
+        .category-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-height:400px;overflow-y:auto}
+        .category-item{padding:16px;background:var(--bg-secondary);border:2px solid var(--border-color);border-radius:14px;cursor:pointer;text-align:center;transition:all .2s}
+        .category-item.selected{border-color:var(--accent-primary);background:rgba(233,69,96,.1)}
+        .category-emoji{font-size:2rem;margin-bottom:8px}
+        .category-name{font-size:.8rem;font-weight:500}
+        .category-count{font-size:.7rem;color:var(--text-muted);margin-top:4px}
+        .setting-row{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border-color)}
+        .setting-row:last-child{border-bottom:none}
+        .toggle{position:relative;width:52px;height:28px}
+        .toggle input{opacity:0;width:0;height:0}
+        .toggle-slider{position:absolute;cursor:pointer;inset:0;background:var(--bg-secondary);border:2px solid var(--border-color);border-radius:28px;transition:.3s}
+        .toggle-slider::before{position:absolute;content:"";height:20px;width:20px;left:2px;bottom:2px;background:#fff;border-radius:50%;transition:.3s}
+        .toggle input:checked+.toggle-slider{background:var(--accent-primary);border-color:var(--accent-primary)}
+        .toggle input:checked+.toggle-slider::before{transform:translateX(24px)}
+        .number-selector{display:flex;align-items:center;gap:12px}
+        .number-btn{width:36px;height:36px;background:var(--bg-secondary);border:2px solid var(--border-color);border-radius:10px;color:var(--text-primary);font-size:1.2rem;cursor:pointer}
+        .number-value{font-size:1.3rem;font-weight:600;min-width:40px;text-align:center}
+        .select-field{width:100%;padding:14px 18px;background:var(--bg-secondary);border:2px solid var(--border-color);border-radius:12px;color:var(--text-primary);font-family:inherit;font-size:1rem}
+        .select-field option{background:var(--bg-card);color:var(--text-primary)}
+        .info-box{background:rgba(233,69,96,.1);border:1px solid rgba(233,69,96,.3);border-radius:12px;padding:14px 16px;margin-top:12px;font-size:.85rem;color:var(--text-secondary)}
+        .info-box-small{text-align:center;font-size:.8rem;color:var(--text-muted);margin-top:8px}
+        .reveal-container{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+        .reveal-player{font-size:1.2rem;color:var(--text-secondary);margin-bottom:10px}
+        .reveal-name{font-size:2rem;font-weight:700;margin-bottom:30px}
+        .reveal-card{width:100%;max-width:280px;aspect-ratio:3/4;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 40px rgba(0,0,0,.3);padding:20px;background:var(--bg-card);border:3px solid var(--accent-primary)}
+        .reveal-role{font-size:.9rem;color:var(--text-secondary);margin-bottom:12px;text-transform:uppercase;letter-spacing:2px}
+        .reveal-word{font-size:2rem;font-weight:700}
+        .reveal-word.donga{color:var(--accent-primary)}
+        .starting-card{background:var(--bg-card);border:3px solid var(--accent-gold);border-radius:24px;padding:40px 30px;text-align:center;box-shadow:0 10px 40px rgba(255,193,7,.2);animation:bounceIn .5s ease}
+        @keyframes bounceIn{0%{transform:scale(.8);opacity:0}50%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+        .starting-icon{font-size:4rem;margin-bottom:15px;animation:bounce 1s infinite}
+        @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+        .starting-label{font-size:.9rem;color:var(--text-secondary);text-transform:uppercase;letter-spacing:2px;margin-bottom:10px}
+        .starting-name{font-size:2rem;font-weight:700;color:var(--accent-gold);margin-bottom:15px}
+        .starting-hint{font-size:.85rem;color:var(--text-muted)}
+        .starting-reminder{margin-top:15px;padding:10px 15px;background:rgba(255,193,7,.1);border-radius:10px;color:var(--accent-gold);font-size:.9rem}
+        .timer-display{font-size:4rem;font-weight:700;text-align:center}
+        .timer-display.warning{color:var(--accent-gold);animation:pulse .5s infinite}
+        .timer-display.danger{color:var(--accent-primary);animation:pulse .3s infinite}
+        @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+        .timer-bar{height:8px;background:var(--bg-secondary);border-radius:4px;overflow:hidden;margin:20px 0}
+        .timer-bar-fill{height:100%;background:var(--gradient-primary);border-radius:4px;transition:width 1s linear}
+        .vote-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0}
+        .vote-option{padding:20px 16px;background:var(--bg-secondary);border:2px solid var(--border-color);border-radius:14px;cursor:pointer;text-align:center;transition:all .2s}
+        .vote-option.selected{border-color:var(--accent-primary);background:rgba(233,69,96,.15)}
+        .reveal-player-item,.vote-player-item{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--bg-secondary);border-radius:12px;margin-bottom:10px;cursor:pointer;transition:all .2s;border:2px solid transparent}
+        .reveal-player-item.done,.vote-player-item.voted{opacity:.6;pointer-events:none;background:rgba(0,212,170,.1);border-color:var(--accent-green)}
+        .results-outcome{font-size:1.8rem;font-weight:700;text-align:center;margin-bottom:8px}
+        .results-outcome.crew-win{color:var(--accent-green)}
+        .results-outcome.donga-win{color:var(--accent-primary)}
+        .results-word-box{background:var(--bg-card);border-radius:16px;padding:24px;margin-bottom:24px;text-align:center;border:1px solid var(--border-color)}
+        .results-word-label{font-size:.85rem;color:var(--text-muted);margin-bottom:8px;text-transform:uppercase}
+        .results-word{font-size:2rem;font-weight:700;color:var(--accent-gold)}
+        .results-section{margin-top:20px}
+        .results-section-title{font-size:.9rem;color:var(--text-secondary);margin-bottom:12px;text-transform:uppercase;text-align:center}
+        .results-players{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+        .results-player{padding:8px 16px;border-radius:20px;font-size:.9rem;font-weight:500}
+        .results-player.donga{background:rgba(233,69,96,.2);color:var(--accent-primary);border:1px solid var(--accent-primary)}
+        .results-player.crew{background:rgba(0,212,170,.2);color:var(--accent-green);border:1px solid var(--accent-green)}
+        .stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+        .stat-card{background:var(--bg-secondary);border-radius:14px;padding:20px;text-align:center;border:1px solid var(--border-color)}
+        .stat-value{font-size:2rem;font-weight:700;color:var(--accent-primary)}
+        .stat-label{font-size:.8rem;color:var(--text-muted);margin-top:4px}
+        .leaderboard-item{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--bg-secondary);border-radius:12px;margin-bottom:10px;border:2px solid transparent;transition:all .3s}
+        .leaderboard-item.gold{border-color:#ffd700;background:rgba(255,215,0,.1)}
+        .leaderboard-item.silver{border-color:#c0c0c0;background:rgba(192,192,192,.1)}
+        .leaderboard-item.bronze{border-color:#cd7f32;background:rgba(205,127,50,.1)}
+        .leaderboard-rank{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:700;background:var(--bg-card)}
+        .leaderboard-item.gold .leaderboard-rank{background:linear-gradient(135deg,#ffd700,#ffb700);color:#000}
+        .leaderboard-item.silver .leaderboard-rank{background:linear-gradient(135deg,#e0e0e0,#a0a0a0);color:#000}
+        .leaderboard-item.bronze .leaderboard-rank{background:linear-gradient(135deg,#cd7f32,#8b4513);color:#fff}
+        .leaderboard-name{flex:1;font-weight:500}
+        .leaderboard-score{font-weight:700;color:var(--accent-gold);font-size:1.1rem}
+        .score-item{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:var(--bg-secondary);border-radius:10px;margin-bottom:8px}
+        .score-item-points.positive{color:var(--accent-green)}
+        .session-banner{background:var(--gradient-gold);color:#000;padding:12px 20px;border-radius:12px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center}
+        .nav-back{display:flex;align-items:center;gap:8px;color:var(--text-secondary);font-size:.9rem;cursor:pointer;padding:8px 0;margin-bottom:10px}
+        .nav-back:active{color:var(--accent-primary)}
+        .spacer{flex:1}
+        .btn-group{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+        .btn-row{display:flex;gap:12px}
+        .btn-row .btn{flex:1}
+        .add-form{display:flex;gap:10px;margin-bottom:16px}
+        .add-form .input-field{flex:1}
+        .add-form .btn{width:auto;padding:14px 20px}
+        .discussion-hint{text-align:center;padding:20px;color:var(--text-secondary)}
+        .modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;z-index:200;padding:20px;animation:fadeIn .2s}
+        .modal-content{background:var(--bg-card);border-radius:20px;width:100%;max-width:380px;max-height:80vh;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--border-color)}
+        .modal-small{max-width:300px}
+        .modal-header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--border-color)}
+        .modal-header h3{font-size:1.1rem}
+        .modal-close{width:32px;height:32px;background:transparent;border:none;color:var(--text-muted);font-size:1.5rem;cursor:pointer;border-radius:50%}
+        .modal-body{padding:20px;overflow-y:auto;flex:1}
+        .modal-footer{padding:16px 20px;border-top:1px solid var(--border-color);display:flex;gap:10px}
+        .modal-footer .btn{flex:1}
+        .manager-section{margin-bottom:20px}
+        .manager-label{font-size:.9rem;font-weight:600;margin-bottom:10px;color:var(--text-secondary)}
+        .manager-item{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--bg-secondary);border-radius:10px;margin-bottom:8px}
+        .action-btn{width:30px;height:30px;background:transparent;border:1px solid var(--border-color);border-radius:8px;color:var(--text-muted);cursor:pointer;display:flex;align-items:center;justify-content:center}
+        .toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--bg-card);color:var(--text-primary);padding:14px 22px;border-radius:12px;border:1px solid var(--border-color);box-shadow:0 10px 40px rgba(0,0,0,.4);z-index:300;opacity:0;transition:all .25s;font-size:.9rem}
+        .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+        .toast.success{border-color:var(--accent-green)}
+        .toast.error{border-color:var(--accent-primary)}
+        .award-item{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--bg-secondary);border-radius:12px;margin-bottom:10px}
+        .award-icon{font-size:1.5rem}
+        .award-info{flex:1}
+        .award-title{font-size:.85rem;color:var(--text-muted)}
+        .award-name{font-weight:600;color:var(--accent-gold)}
+        .round-item{padding:12px 16px;background:var(--bg-secondary);border-radius:12px;margin-bottom:10px}
+        .round-header{display:flex;justify-content:space-between;margin-bottom:8px}
+        .round-num{font-weight:600}
+        .round-result{font-size:.85rem}
+        .round-result.crew{color:var(--accent-green)}
+        .round-result.donga{color:var(--accent-primary)}
+        .round-word{color:var(--text-muted);font-size:.85rem}
+        .confetti{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:100;overflow:hidden}
+        .confetti-piece{position:absolute;width:10px;height:10px;top:-10px;animation:confettiFall 3s linear forwards}
+        @keyframes confettiFall{to{top:100vh;transform:rotate(720deg)}}
+        .scoring-help{font-size:.8rem;color:var(--text-muted);background:var(--bg-secondary);padding:12px;border-radius:10px;margin-top:10px}
+        .scoring-help-title{font-weight:600;margin-bottom:8px;color:var(--text-secondary)}
+        .scoring-row{display:flex;justify-content:space-between;padding:4px 0}
+        .scoring-row span:last-child{color:var(--accent-gold)}
+        .help-section{margin-bottom:20px}
+        .help-section h4{font-size:1rem;margin-bottom:10px;color:var(--accent-gold)}
+        .help-section p,.help-section li{color:var(--text-secondary);font-size:.9rem;line-height:1.6}
+        .help-section ul{padding-left:20px;margin-top:8px}
+        .help-section li{margin-bottom:6px}
+        /* Theme Selector */
+        .theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+        .theme-option{padding:12px 8px;background:var(--bg-secondary);border:2px solid var(--border-color);border-radius:12px;cursor:pointer;text-align:center;transition:all .2s}
+        .theme-option.active{border-color:var(--accent-primary)}
+        .theme-preview{width:40px;height:40px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+        .theme-name{font-size:.75rem;font-weight:500}
+        /* Avatar Grid */
+        .avatar-option{width:100%;aspect-ratio:1;background:var(--bg-secondary);border:2px solid var(--border-color);border-radius:10px;font-size:1.5rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+        .avatar-option:hover,.avatar-option.selected{border-color:var(--accent-primary);background:rgba(233,69,96,.1);transform:scale(1.1)}
+        .player-avatar{font-size:1.2rem;margin-right:5px}
+        .custom-word-item{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--bg-secondary);border-radius:10px;margin-bottom:8px}
+        .custom-word-text{flex:1;font-weight:500}
+        .custom-word-remove{background:transparent;border:none;color:var(--text-muted);cursor:pointer;font-size:1.2rem;padding:4px 8px}
+        /* QR Code Container */
+        .qr-container{background:#fff;padding:20px;border-radius:16px;display:inline-block;margin:15px auto}
+        .qr-code{width:200px;height:200px;display:block}
+        /* Stats View Page */
+        .stats-view-header{text-align:center;padding:30px 0;border-bottom:1px solid var(--border-color);margin-bottom:20px}
+        .stats-view-title{font-size:1.5rem;font-weight:700;margin-bottom:5px}
+        .stats-view-subtitle{color:var(--text-secondary);font-size:.9rem}
+        .stats-view-round{background:var(--gradient-primary);color:#fff;padding:8px 20px;border-radius:20px;display:inline-block;margin-top:10px;font-weight:600}
+        .refresh-bar{background:var(--bg-card);padding:12px 20px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;border:1px solid var(--border-color)}
+        .refresh-time{font-size:.8rem;color:var(--text-muted)}
+        .live-indicator{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--accent-green)}
+        .live-dot{width:8px;height:8px;background:var(--accent-green);border-radius:50%;animation:livePulse 1.5s infinite}
+        @keyframes livePulse{0%,100%{opacity:1}50%{opacity:.4}}
+    </style>
+</head>
+<body>
+<div class="app">
+    <!-- Stats View Screen (shown when opening shared link) -->
+    <div id="statsViewScreen" class="screen">
+        <div class="stats-view-header">
+            <div style="font-size:2.5rem;margin-bottom:10px;">🎭</div>
+            <div class="stats-view-title">Donga Atta</div>
+            <div class="stats-view-subtitle">Live Game Stats</div>
+            <div class="stats-view-round" id="statsViewRound">Round 1</div>
+        </div>
+        <div class="refresh-bar">
+            <div class="live-indicator"><div class="live-dot"></div> Live Stats</div>
+            <button class="btn btn-small btn-outline" onclick="refreshStats()" style="width:auto;padding:8px 16px;">🔄 Refresh</button>
+        </div>
+        <div class="card">
+            <div class="card-title">🏆 Leaderboard</div>
+            <div id="statsViewLeaderboard"></div>
+        </div>
+        <div class="card">
+            <div class="card-title">📊 Session Stats</div>
+            <div class="stats-grid" id="statsViewGrid"></div>
+        </div>
+        <div class="card" id="statsViewHistoryCard" style="display:none;">
+            <div class="card-title">📜 Round History</div>
+            <div id="statsViewHistory"></div>
+        </div>
+        <div style="text-align:center;margin-top:20px;padding:20px;color:var(--text-muted);font-size:.85rem;">
+            <p>Ask the host to share a new link for updated stats</p>
+            <button class="btn btn-primary" onclick="window.location.href=window.location.pathname" style="margin-top:15px;">🎮 Play Your Own Game</button>
+        </div>
+    </div>
+
+    <!-- Live Stats Viewer Screen -->
+    <div id="liveViewerScreen" class="screen">
+        <div class="stats-view-header">
+            <div style="font-size:2.5rem;margin-bottom:10px;">📺</div>
+            <div class="stats-view-title">Live Stats</div>
+            <div class="stats-view-subtitle">Session: <span id="viewerSessionCode">----</span></div>
+        </div>
+        <div id="viewerContent">
+            <div style="text-align:center;padding:40px;">
+                <div style="font-size:3rem;margin-bottom:20px;">⏳</div>
+                <p style="color:var(--text-muted);">Connecting to session...</p>
+            </div>
+        </div>
+        <div style="text-align:center;margin-top:20px;">
+            <button class="btn btn-outline" onclick="stopViewer()">❌ Exit Viewer</button>
+        </div>
+    </div>
+
+    <!-- Live QR Modal -->
+    <div id="liveQRModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <div class="modal-header"><h3>📺 Live Stats</h3><button class="modal-close" onclick="hideLiveQRModal()">×</button></div>
+            <div class="modal-body" style="text-align:center;">
+                <p style="color:var(--text-muted);margin-bottom:15px;">Share this link/QR - stats update automatically!</p>
+                <div class="session-code-display" style="background:var(--gradient-primary);padding:15px 25px;border-radius:12px;display:inline-block;margin-bottom:15px;">
+                    <span style="font-size:1.5rem;font-weight:700;letter-spacing:2px;" id="liveSessionCode">----</span>
+                </div>
+                <div class="qr-container" id="liveQRCode"></div>
+                <p style="font-size:.75rem;color:var(--text-muted);word-break:break-all;margin-top:10px;" id="liveStatsUrl"></p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="copyLiveLink()">📋 Copy Link</button>
+                <button class="btn btn-primary" onclick="shareLiveStats()">📤 Share</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Session Banner -->
+    <div id="sessionBanner" class="session-banner" style="display:none;">
+        <span>🏆 Session: Round <span id="currentRound">1</span></span>
+        <button class="btn btn-small" style="background:#000;color:#fff;width:auto;padding:6px 12px;" onclick="endSession()">End</button>
+    </div>
+
+    <!-- Home Screen -->
+    <div id="homeScreen" class="screen active">
+        <div class="header"><div class="logo">🎭 Donga Atta</div><div class="tagline">Telugu Fun Game • Family & Friends</div></div>
+        <div class="card mode-card" onclick="initMode('quick')"><div class="card-title">⚡ Quick Start</div><div class="mode-description">Jump right in with random words!</div></div>
+        <div class="card mode-card" onclick="initMode('cat')"><div class="card-title">🎯 Pick Category</div><div class="mode-description">Choose your favorite topic</div></div>
+        <div class="card mode-card" onclick="initMode('setup')"><div class="card-title">⚙️ Full Setup</div><div class="mode-description">Timer, scoring & all options</div></div>
+        <div class="spacer"></div>
+        <div class="btn-row">
+            <button class="btn btn-secondary" onclick="showScreen('howToPlayScreen')">📖 How to Play</button>
+            <button class="btn btn-secondary" onclick="showScreen('statsScreen');loadAllStats();">📊 Stats</button>
+        </div>
+        <button class="btn btn-outline" style="margin-top:12px;" onclick="showScreen('settingsScreen')">⚙️ Settings</button>
+    </div>
+
+    <!-- Quick Start Screen -->
+    <div id="quickStartScreen" class="screen">
+        <div class="nav-back" onclick="showScreen('homeScreen')">← Back</div>
+        <div class="header" style="padding-bottom:15px;"><div class="logo" style="font-size:1.8rem;">⚡ Quick Start</div></div>
+        <div class="card"><div class="card-title">👥 How many players?</div><div class="player-count-selector"><button type="button" class="count-btn" onclick="changePlayerCount('quick',-1)">−</button><span class="count-value" id="quickPlayerCount">4</span><button type="button" class="count-btn" onclick="changePlayerCount('quick',1)">+</button></div><div class="info-box-small">3 to 30 players</div></div>
+        <div class="card"><div class="card-title">✏️ Player Names <span class="subtitle">(tap to edit)</span></div><div class="player-list" id="quickPlayerList"></div></div>
+        <div class="card"><div class="card-title">🕵️ Dongalu</div><div class="setting-row"><span>Number of Dongalu</span><div class="number-selector"><button type="button" class="number-btn" onclick="changeDongaCount('quick',-1)">−</button><span class="number-value" id="quickDongaCount">1</span><button type="button" class="number-btn" onclick="changeDongaCount('quick',1)">+</button></div></div><div class="info-box" id="quickDongaInfo">1 Donga allowed</div></div>
+        <div class="card"><div class="card-title">🗳️ Voting</div><select class="select-field" id="quickVoteType"><option value="individual">🙋 Individual Voting</option><option value="group">🗣️ Group Voting</option></select></div>
+        <div class="spacer"></div>
+        <button class="btn btn-primary" onclick="startGame('quick')">🎮 Start Game</button>
+    </div>
+
+    <!-- Category Screen -->
+    <div id="categoryScreen" class="screen">
+        <div class="nav-back" onclick="showScreen('homeScreen')">← Back</div>
+        <h2 style="margin-bottom:5px;">🎯 Pick Category</h2>
+        <p style="color:var(--text-muted);margin-bottom:15px;font-size:.85rem;" id="totalWordsDisplay"></p>
+        <div class="card"><div class="card-title">👥 How many players?</div><div class="player-count-selector"><button type="button" class="count-btn" onclick="changePlayerCount('cat',-1)">−</button><span class="count-value" id="catPlayerCount">4</span><button type="button" class="count-btn" onclick="changePlayerCount('cat',1)">+</button></div><div class="info-box-small">3 to 30 players</div></div>
+        <div class="card"><div class="card-title">✏️ Player Names <span class="subtitle">(tap to edit)</span></div><div class="player-list" id="catPlayerList"></div></div>
+        <div class="card"><div class="card-title">🕵️ Dongalu</div><div class="setting-row"><span>Number of Dongalu</span><div class="number-selector"><button type="button" class="number-btn" onclick="changeDongaCount('cat',-1)">−</button><span class="number-value" id="catDongaCount">1</span><button type="button" class="number-btn" onclick="changeDongaCount('cat',1)">+</button></div></div><div class="info-box" id="catDongaInfo">1 Donga allowed</div></div>
+        <div class="card"><div class="card-title">📂 Select Category</div><div class="category-grid" id="categoryGrid"></div></div>
+        <div class="spacer"></div>
+        <button class="btn btn-primary" id="catStartBtn" onclick="startGame('cat')" disabled>🎮 Start Game</button>
+    </div>
+
+    <!-- Full Setup Screen -->
+    <div id="setupScreen" class="screen">
+        <div class="nav-back" onclick="showScreen('homeScreen')">← Back</div>
+        <h2 style="margin-bottom:20px;">⚙️ Full Setup</h2>
+        <div class="card"><div class="card-title">👥 How many players?</div><div class="player-count-selector"><button type="button" class="count-btn" onclick="changePlayerCount('setup',-1)">−</button><span class="count-value" id="setupPlayerCount">4</span><button type="button" class="count-btn" onclick="changePlayerCount('setup',1)">+</button></div><div class="info-box-small">3 to 30 players</div></div>
+        <div class="card"><div class="card-title">✏️ Player Names <span class="subtitle">(tap to edit)</span></div><div class="player-list" id="setupPlayerList"></div></div>
+        <div class="card"><div class="card-title">🕵️ Dongalu</div><div class="setting-row"><span>Number of Dongalu</span><div class="number-selector"><button type="button" class="number-btn" onclick="changeDongaCount('setup',-1)">−</button><span class="number-value" id="setupDongaCount">1</span><button type="button" class="number-btn" onclick="changeDongaCount('setup',1)">+</button></div></div><div class="info-box" id="setupDongaInfo">1 Donga allowed</div></div>
+        <div class="card"><div class="card-title">📂 Category</div><select class="select-field" id="setupCategorySelect"></select></div>
+        <div class="card"><div class="card-title">⏱️ Timer</div><div class="setting-row"><span>Enable Timer</span><label class="toggle"><input type="checkbox" id="timerToggle" onchange="toggleTimerOptions()"><span class="toggle-slider"></span></label></div><div id="timerOptions" style="display:none;"><div class="setting-row"><span>Duration</span><select class="select-field" id="timerDuration" style="width:auto;"><option value="30">30 sec</option><option value="45" selected>45 sec</option><option value="60">60 sec</option><option value="90">90 sec</option><option value="120">2 min</option></select></div></div></div>
+        <div class="card"><div class="card-title">🗳️ Voting</div><select class="select-field" id="setupVoteType"><option value="individual">🙋 Individual Voting</option><option value="group">🗣️ Group Voting</option></select><div class="setting-row" style="margin-top:10px;"><span>Allow Skip Vote</span><label class="toggle"><input type="checkbox" id="allowSkipToggle"><span class="toggle-slider"></span></label></div></div>
+        <div class="card"><div class="card-title">📊 Scoring</div><div class="setting-row"><span>Enable Points</span><label class="toggle"><input type="checkbox" id="scoringToggle" checked><span class="toggle-slider"></span></label></div></div>
+        <div class="spacer"></div>
+        <button class="btn btn-primary" onclick="startGame('setup')">🎮 Start Game</button>
+    </div>
+
+    <!-- Reveal Screen -->
+    <div id="revealScreen" class="screen">
+        <h2 style="text-align:center;margin-bottom:10px;">🎴 Word Distribution</h2>
+        <p style="text-align:center;color:var(--text-secondary);margin-bottom:20px;">Tap your name to see your word secretly</p>
+        <div class="card"><div class="card-title">👥 Players</div><div id="revealPlayers"></div></div>
+        <div class="spacer"></div>
+        <button class="btn btn-primary" id="startDiscussBtn" onclick="showStartingPlayer()" style="display:none;">✅ All Ready!</button>
+    </div>
+
+    <!-- Word Reveal Screen -->
+    <div id="wordRevealScreen" class="screen">
+        <div class="reveal-container">
+            <div class="reveal-player">Your turn</div>
+            <div class="reveal-name" id="revealPlayerName"></div>
+            <div class="reveal-card" onclick="handleRevealTap()">
+                <div style="font-size:.85rem;color:var(--text-muted);margin-bottom:10px;">Category: <span id="revealCategory" style="color:var(--accent-gold);"></span></div>
+                <div class="reveal-role" id="revealRole"></div>
+                <div class="reveal-word" id="revealWord"></div>
+                <div id="revealHint" style="margin-top:30px;color:var(--text-secondary);font-size:.9rem;">👆 Tap to see your word</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Starting Player Screen -->
+    <div id="startingPlayerScreen" class="screen">
+        <div class="reveal-container">
+            <div class="starting-card">
+                <div class="starting-icon">🎲</div>
+                <div class="starting-label">First to speak</div>
+                <div class="starting-name" id="startingPlayerName"></div>
+                <div class="starting-hint">This player starts the discussion!</div>
+            </div>
+        </div>
+        <div class="spacer"></div>
+        <button class="btn btn-primary" onclick="goToDiscussion()">💬 Start Discussion</button>
+    </div>
+
+    <!-- Discussion Screen -->
+    <div id="discussionScreen" class="screen">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;">
+            <h2>💬 Discussion</h2>
+            <button class="btn btn-small btn-outline" onclick="showPlayerManager()" style="width:auto;padding:8px 12px;">⚙️</button>
+        </div>
+        <div class="card" id="timerCard" style="display:none;"><div class="timer-display" id="timerDisplay">45</div><div class="timer-bar"><div class="timer-bar-fill" id="timerBar"></div></div></div>
+        <div class="card"><div class="discussion-hint"><div style="font-size:1.1rem;margin-bottom:10px;">🗣️ Describe your word without saying it!</div><div>🕵️ Find the Donga (దొంగ) among you!</div><div class="starting-reminder" id="startingReminder"></div></div></div>
+        <div class="card"><div class="card-title">👁️ Peek at your word</div><div id="peekList"></div></div>
+        <div class="spacer"></div>
+        <button class="btn btn-primary" onclick="startVoting()">🗳️ Start Voting</button>
+    </div>
+
+    <!-- Peek Screen -->
+    <div id="peekScreen" class="screen">
+        <div class="reveal-container">
+            <div class="reveal-player">Peeking</div>
+            <div class="reveal-name" id="peekPlayerName"></div>
+            <div class="reveal-card" style="border-color:var(--accent-gold);" onclick="hidePeek()">
+                <div class="reveal-role" id="peekRole"></div>
+                <div class="reveal-word" id="peekWord"></div>
+                <div style="margin-top:30px;color:var(--text-secondary);font-size:.9rem;">👆 Tap to go back</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Voting Screen -->
+    <div id="votingScreen" class="screen">
+        <h2 style="text-align:center;margin-bottom:10px;">🗳️ Vote for Donga</h2>
+        <p style="text-align:center;color:var(--text-secondary);margin-bottom:20px;" id="voteInstruction"></p>
+        <div id="votePlayerListSection" class="card" style="display:none;"><div class="card-title">Tap your name to vote</div><div id="votePlayerList"></div></div>
+        <div id="groupVoteSection" style="display:none;"><div class="vote-grid" id="groupVoteGrid"></div></div>
+        <div class="spacer"></div>
+        <button class="btn btn-primary" id="revealResultsBtn" onclick="showResults()" style="display:none;">🎉 Reveal Results</button>
+        <button class="btn btn-primary" id="groupConfirmBtn" onclick="confirmGroupVote()" style="display:none;" disabled>Confirm Vote</button>
+        <button class="btn btn-outline" id="groupSkipBtn" onclick="skipGroupVote()" style="display:none;">Skip Vote</button>
+        <div style="margin-top:20px;padding-top:20px;border-top:1px solid var(--border-color);text-align:center;">
+            <p style="color:var(--text-muted);font-size:.8rem;margin-bottom:10px;">Just want to see who the Donga was?</p>
+            <button class="btn btn-secondary btn-small" onclick="skipToReveal()">⏭️ Skip Voting</button>
+        </div>
+    </div>
+
+    <!-- Individual Vote Screen -->
+    <div id="indVoteScreen" class="screen">
+        <div style="text-align:center;margin-bottom:20px;"><div style="color:var(--text-secondary);margin-bottom:5px;">Voting</div><h2 id="voterName"></h2></div>
+        <p style="text-align:center;color:var(--text-secondary);margin-bottom:20px;">Who is the Donga?</p>
+        <div class="vote-grid" id="indVoteGrid"></div>
+        <div class="spacer"></div>
+        <button class="btn btn-outline" id="indSkipBtn" onclick="submitIndVote(-1)" style="display:none;">Skip Vote</button>
+        <button class="btn btn-primary" id="indConfirmBtn" onclick="submitIndVote()" disabled>Confirm Vote</button>
+    </div>
+
+    <!-- Results Screen -->
+    <div id="resultsScreen" class="screen">
+        <div class="results-outcome" id="resultsOutcome"></div>
+        <div style="text-align:center;color:var(--text-secondary);margin-bottom:20px;" id="resultsSub"></div>
+        <div class="results-word-box"><div class="results-word-label">The Secret Word Was</div><div class="results-word" id="resultsWord"></div></div>
+        <div class="results-section"><div class="results-section-title">🕵️ Donga (దొంగలు)</div><div class="results-players" id="resultsDongas"></div></div>
+        <div class="results-section"><div class="results-section-title">👥 Crew Members</div><div class="results-players" id="resultsCrew"></div></div>
+        <div class="card" id="scoreCard" style="margin-top:20px;">
+            <div class="card-title">📊 Round Scores <button class="btn btn-small btn-secondary" onclick="toggleScoringHelp()" style="width:auto;margin-left:auto;padding:4px 10px;font-size:.75rem;">❓</button></div>
+            <div id="scoringHelpBox" class="scoring-help" style="display:none;">
+                <div class="scoring-help-title">How Points Work</div>
+                <div class="scoring-row"><span>👤 Correct vote</span><span>+10 pts</span></div>
+                <div class="scoring-row"><span>👤 Crew wins bonus</span><span>+5 pts</span></div>
+                <div class="scoring-row"><span>🕵️ Wrong vote against</span><span>+5 pts</span></div>
+                <div class="scoring-row"><span>🕵️ Skip vote</span><span>+3 pts</span></div>
+                <div class="scoring-row"><span>🕵️ Escape bonus</span><span>+10 pts</span></div>
+            </div>
+            <div id="scoreBreakdown"></div>
+        </div>
+        <div class="card"><div class="card-title">🏆 Leaderboard <span class="subtitle">Round <span id="leaderboardRound">1</span></span></div><div id="leaderboard"></div></div>
+        <div class="btn-group">
+            <button class="btn btn-primary" onclick="playAgain()">🔄 Play Again</button>
+            <div class="btn-row">
+                <button class="btn btn-secondary" onclick="showLiveStats()">📊 Share Stats</button>
+                <button class="btn btn-secondary" onclick="showRoundHistory()">📜 History</button>
+            </div>
+            <button class="btn btn-outline" onclick="endSession()">🏠 End Session</button>
+        </div>
+    </div>
+
+    <!-- Live Stats Screen with QR -->
+    <div id="liveStatsScreen" class="screen">
+        <div class="nav-back" onclick="showScreen('resultsScreen')">← Back</div>
+        <h2 style="text-align:center;margin-bottom:20px;">📊 Share Live Stats</h2>
+        <div class="card">
+            <div class="card-title">🔗 QR Code</div>
+            <p style="color:var(--text-secondary);font-size:.85rem;margin-bottom:15px;">Players scan this to view live stats on their phones</p>
+            <div style="text-align:center;">
+                <div class="qr-container"><canvas id="qrCanvas" class="qr-code"></canvas></div>
+            </div>
+            <div class="btn-row" style="margin-top:15px;">
+                <button class="btn btn-secondary btn-small" onclick="copyStatsLink()">📋 Copy Link</button>
+                <button class="btn btn-secondary btn-small" onclick="shareStats()">📤 Share</button>
+            </div>
+        </div>
+        <div class="card"><div class="card-title">🏆 Current Standings</div><div id="liveLeaderboard"></div></div>
+    </div>
+
+    <!-- Round History Screen -->
+    <div id="roundHistoryScreen" class="screen">
+        <div class="nav-back" onclick="showScreen('resultsScreen')">← Back</div>
+        <h2 style="text-align:center;margin-bottom:20px;">📜 Round History</h2>
+        <div id="roundHistoryList"></div>
+    </div>
+
+    <!-- End Game Screen -->
+    <div id="endGameScreen" class="screen">
+        <h2 style="text-align:center;margin-bottom:10px;">🎮 Game Over!</h2>
+        <p style="text-align:center;color:var(--text-secondary);margin-bottom:20px;">Session Complete</p>
+        <div class="card"><div class="card-title" style="justify-content:center;">🏆 Final Winner</div><div style="text-align:center;"><div style="font-size:3rem;margin-bottom:10px;">👑</div><div id="finalWinner" style="font-size:1.5rem;font-weight:700;color:var(--accent-gold);"></div><div id="finalScore" style="color:var(--text-secondary);"></div></div></div>
+        <div class="card"><div class="card-title">🎖️ Awards</div><div id="awardsSection"></div></div>
+        <div class="card"><div class="card-title">📊 Final Standings</div><div id="finalLeaderboard"></div></div>
+        <div class="card"><div class="card-title">📈 Session Summary</div><div class="stats-grid" id="finalStatsGrid"></div></div>
+        <div class="btn-group"><button class="btn btn-primary" onclick="shareEndGameStats()">📤 Share Results</button><button class="btn btn-secondary" onclick="showScreen('homeScreen');resetSession();">🏠 Back to Home</button></div>
+    </div>
+
+    <!-- How to Play Screen -->
+    <div id="howToPlayScreen" class="screen">
+        <div class="nav-back" onclick="showScreen('homeScreen')">← Back</div>
+        <h2 style="margin-bottom:20px;">📖 How to Play</h2>
+        <div class="card">
+            <div class="help-section"><h4>🎯 Objective</h4><p>Find the Donga (దొంగ) among you! One or more players secretly become Dongas who don't know the secret word.</p></div>
+            <div class="help-section"><h4>🎮 Game Flow</h4><ul><li><strong>Setup:</strong> Each player taps their name to see their role</li><li><strong>Crew:</strong> See the secret word (e.g., "Biryani")</li><li><strong>Donga:</strong> Only sees "DONGA" - doesn't know the word!</li><li><strong>Discussion:</strong> Describe without saying the word. Donga bluffs!</li><li><strong>Voting:</strong> Vote who you think is the Donga</li></ul></div>
+            <div class="help-section"><h4>🏆 Winning</h4><ul><li><strong>Crew Wins:</strong> Most-voted player is Donga</li><li><strong>Donga Wins:</strong> Donga avoids getting caught</li></ul></div>
+            <div class="help-section"><h4>💰 Scoring</h4><p><strong>Crew:</strong> +10 correct vote, +5 win bonus</p><p><strong>Donga:</strong> +5 per wrong vote, +3 skip, +10 escape</p></div>
+        </div>
+    </div>
+
+    <!-- Stats Screen -->
+    <div id="statsScreen" class="screen">
+        <div class="nav-back" onclick="showScreen('homeScreen')">← Back</div>
+        <h2 style="margin-bottom:20px;">📊 Statistics</h2>
+        <div class="stats-grid"><div class="stat-card"><div class="stat-value" id="statGames">0</div><div class="stat-label">Games Played</div></div><div class="stat-card"><div class="stat-value" id="statCrewWins">0</div><div class="stat-label">Crew Wins</div></div><div class="stat-card"><div class="stat-value" id="statDongaWins">0</div><div class="stat-label">Donga Wins</div></div><div class="stat-card"><div class="stat-value" id="statRate">0%</div><div class="stat-label">Crew Win Rate</div></div></div>
+        <div class="card" style="margin-top:20px;"><div class="card-title">🔄 Word History</div><p id="wordHistoryInfo" style="color:var(--text-muted);font-size:.85rem;margin-bottom:12px;"></p><button class="btn btn-outline btn-small" onclick="clearWordHistory()">🗑️ Clear History</button></div>
+    </div>
+
+    <!-- Settings Screen -->
+    <div id="settingsScreen" class="screen">
+        <div class="nav-back" onclick="showScreen('homeScreen')">← Back</div>
+        <h2 style="margin-bottom:20px;">⚙️ Settings</h2>
+        <div class="card">
+            <div class="card-title">🎨 Theme</div>
+            <div class="theme-grid" id="themeGrid">
+                <div class="theme-option active" data-theme="dark" onclick="setTheme('dark')"><div class="theme-preview" style="background:#1a1a2e;">🌙</div><div class="theme-name">Dark</div></div>
+                <div class="theme-option" data-theme="light" onclick="setTheme('light')"><div class="theme-preview" style="background:#f5f5f5;">☀️</div><div class="theme-name">Light</div></div>
+                <div class="theme-option" data-theme="ocean" onclick="setTheme('ocean')"><div class="theme-preview" style="background:#0a192f;">🌊</div><div class="theme-name">Ocean</div></div>
+                <div class="theme-option" data-theme="forest" onclick="setTheme('forest')"><div class="theme-preview" style="background:#1a2f1a;">🌲</div><div class="theme-name">Forest</div></div>
+                <div class="theme-option" data-theme="sunset" onclick="setTheme('sunset')"><div class="theme-preview" style="background:#1f1135;">🌅</div><div class="theme-name">Sunset</div></div>
+                <div class="theme-option" data-theme="royal" onclick="setTheme('royal')"><div class="theme-preview" style="background:#1a1a2e;">👑</div><div class="theme-name">Royal</div></div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-title">🌐 Language / భాష</div>
+            <div class="theme-grid" style="grid-template-columns:repeat(2,1fr);">
+                <div class="lang-option theme-option active" data-lang="en" onclick="setLanguage('en')"><div class="theme-preview" style="background:var(--bg-secondary);">🇬🇧</div><div class="theme-name">English</div></div>
+                <div class="lang-option theme-option" data-lang="te" onclick="setLanguage('te')"><div class="theme-preview" style="background:var(--bg-secondary);">🇮🇳</div><div class="theme-name">తెలుగు</div></div>
+            </div>
+        </div>
+        <div class="card"><div class="card-title">🔊 Sound Effects</div><div class="setting-row"><span>Enable Sounds</span><label class="toggle"><input type="checkbox" id="soundToggle" checked onchange="toggleSound()"><span class="toggle-slider"></span></label></div></div>
+        <div class="card"><div class="card-title">📳 Vibration</div><div class="setting-row"><span>Enable Vibration</span><label class="toggle"><input type="checkbox" id="vibrationToggle" checked onchange="toggleVibration()"><span class="toggle-slider"></span></label></div></div>
+        <div class="card"><div class="card-title">🕵️ Donga Hint</div><div class="setting-row"><span>Show category hint to Donga</span><label class="toggle"><input type="checkbox" id="dongaHintToggle" checked onchange="toggleDongaHint()"><span class="toggle-slider"></span></label></div><p style="color:var(--text-muted);font-size:.8rem;margin-top:8px;">ON: Donga sees "🍛 Food" • OFF: Just "DONGA"</p></div>
+        <div class="card"><div class="card-title">⭐ Custom Words</div><p style="color:var(--text-muted);font-size:.85rem;margin-bottom:12px;" id="customWordCount">0 words added</p><button class="btn btn-outline btn-small" onclick="showCustomWordsModal()">✏️ Manage Words</button></div>
+        <div class="card"><div class="card-title">🗑️ Data</div><button class="btn btn-outline btn-small" onclick="clearAllData()">Clear All Data</button></div>
+    </div>
+
+    <!-- Custom Words Modal -->
+    <div id="customWordsModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <div class="modal-header"><h3>⭐ Custom Words</h3><button class="modal-close" onclick="hideCustomWordsModal()">×</button></div>
+            <div class="modal-body">
+                <p style="color:var(--text-muted);font-size:.85rem;margin-bottom:15px;">Add your own words, inside jokes, or family names! Need at least 3 words to use as a category.</p>
+                <form class="add-form" onsubmit="addCustomWord(event)">
+                    <input type="text" class="input-field" id="customWordInput" placeholder="Enter word" maxlength="30">
+                    <button type="submit" class="btn btn-primary">+</button>
+                </form>
+                <div class="manager-section" style="margin-top:15px;">
+                    <div class="manager-label">Your Words (<span id="customWordListCount">0</span>)</div>
+                    <div id="customWordList" style="max-height:250px;overflow-y:auto;"></div>
+                </div>
+            </div>
+            <div class="modal-footer"><button class="btn btn-primary" onclick="hideCustomWordsModal()">Done</button></div>
+        </div>
+    </div>
+
+    <!-- Avatar Picker Modal -->
+    <div id="avatarModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <div class="modal-header"><h3>😀 Pick Avatar</h3><button class="modal-close" onclick="hideAvatarModal()">×</button></div>
+            <div class="modal-body">
+                <p style="text-align:center;margin-bottom:15px;" id="avatarPlayerName"></p>
+                <div id="avatarGrid" style="display:grid;grid-template-columns:repeat(8,1fr);gap:8px;"></div>
+            </div>
+            <div class="modal-footer"><button class="btn btn-outline" onclick="clearAvatar()">No Avatar</button><button class="btn btn-primary" onclick="hideAvatarModal()">Done</button></div>
+        </div>
+    </div>
+
+    <!-- Player Manager Modal -->
+    <div id="playerManagerModal" class="modal" style="display:none;">
+        <div class="modal-content"><div class="modal-header"><h3>⚙️ Manage Players</h3><button class="modal-close" onclick="hidePlayerManager()">×</button></div><div class="modal-body"><div class="manager-section"><div class="manager-label">Add New Player</div><form class="add-form" onsubmit="addMidGamePlayer(event)"><input type="text" class="input-field" id="midGamePlayerInput" placeholder="Enter name" maxlength="15"><button type="submit" class="btn btn-primary">+</button></form></div><div class="manager-section"><div class="manager-label">Current Players</div><div id="managerPlayerList"></div></div></div><div class="modal-footer"><button class="btn btn-primary" onclick="hidePlayerManager()">Done</button></div></div>
+    </div>
+
+    <!-- Edit Player Modal -->
+    <div id="editPlayerModal" class="modal" style="display:none;">
+        <div class="modal-content modal-small"><div class="modal-header"><h3>✏️ Edit Name</h3><button class="modal-close" onclick="hideEditModal()">×</button></div><div class="modal-body"><input type="text" class="input-field" id="editPlayerInput" placeholder="Enter new name" maxlength="15"></div><div class="modal-footer"><button class="btn btn-outline" onclick="hideEditModal()">Cancel</button><button class="btn btn-primary" onclick="saveEditedName()">Save</button></div></div>
+    </div>
+</div>
+<div id="confettiContainer" class="confetti"></div>
+<script>
+// WORD DATABASE
+const categories = {
+    festivals: { name: "Telugu Festivals", telugu: "తెలుగు పండుగలు", emoji: "🎉", words: ["Sankranti","Ugadi","Diwali","Dussehra","Holi","Bonalu","Bathukamma","Vinayaka Chavithi","Rama Navami","Krishna Janmashtami","Shivaratri","Varalakshmi Vratam","Nagula Chavithi","Karthika Pournami","Atla Taddi","Ganesh Nimajjanam","Bhogi","Kanuma","Mukkanuma","Rathasaptami","Hanuman Jayanti","Vaikunta Ekadasi","Pongal","Makara Sankranti","Sammakka Saralamma","Medaram Jatara","Guru Purnima","Buddha Purnima","Republic Day","Independence Day","Gandhi Jayanti","Navratri","Durga Puja","Saraswati Puja","Lakshmi Puja","Raksha Bandhan","Onam","Eid","Christmas","Easter"] },
+    food: { name: "Telugu Food", telugu: "తెలుగు వంటకాలు", emoji: "🍛", words: ["Biryani","Pulihora","Pesarattu","Upma","Idli","Dosa","Vada","Pongal","Sambar","Rasam","Pappu","Gongura","Avakaya","Chepa Pulusu","Royyala Iguru","Gutti Vankaya","Mirchi Bajji","Punugulu","Boorelu","Ariselu","Pootharekulu","Bobbatlu","Payasam","Laddu","Jalebi","Gulab Jamun","Mysore Pak","Kaju Katli","Halwa","Kheer","Murukulu","Chakli","Mixture","Chicken Curry","Mutton Curry","Fish Fry","Prawns Fry","Kebab","Tandoori","Naan","Roti","Paratha","Pulao","Fried Rice","Noodles","Manchurian","Gobi 65","Chicken 65","Haleem"] },
+    movies: { name: "Telugu Movies", telugu: "తెలుగు సినిమాలు", emoji: "🎬", words: ["Baahubali","RRR","Pushpa","Magadheera","Eega","Arjun Reddy","Ala Vaikunthapurramuloo","Jersey","Rangasthalam","Athadu","Pokiri","Businessman","Srimanthudu","Gabbar Singh","Mirchi","Bommarillu","Happy Days","Dookudu","Khaleja","Okkadu","Simhadri","Chatrapathi","Jalsa","Khaidi No 150","Sye Raa","Bharat Ane Nenu","Maharshi","Sarileru Neekevvaru","Vakeel Saab","Bheemla Nayak","Akhanda","Salaar","Kalki 2898 AD","Devara","Temper","Janatha Garage","Aravinda Sametha","Legend","Sarainodu","Race Gurram","Hi Nanna","Tillu Square","Sita Ramam","Karthikeya 2","Bimbisara","Dasara","Jathi Ratnalu"] },
+    actors: { name: "Telugu Actors", telugu: "తెలుగు హీరోలు", emoji: "🎭", words: ["Chiranjeevi","Prabhas","Mahesh Babu","NTR Jr","Allu Arjun","Ram Charan","Pawan Kalyan","Nagarjuna","Venkatesh","Balakrishna","Ravi Teja","Vijay Deverakonda","Nani","Nithin","Naga Chaitanya","Rana Daggubati","Sharwanand","Varun Tej","Sai Dharam Tej","Akhil Akkineni","Ram Pothineni","Sundeep Kishan","Adivi Sesh","Naveen Polishetty","Vishwak Sen","Naga Shaurya","Raj Tarun","Nikhil","Gopichand","Allari Naresh","Sunil","Brahmanandam","Ali","Prakash Raj","Jagapathi Babu"] },
+    actresses: { name: "Telugu Actresses", telugu: "తెలుగు హీరోయిన్లు", emoji: "💃", words: ["Samantha","Rashmika Mandanna","Pooja Hegde","Kajal Aggarwal","Tamannaah","Anushka Shetty","Shruti Haasan","Sai Pallavi","Keerthy Suresh","Nayanthara","Trisha","Rakul Preet","Ileana","Regina Cassandra","Raashi Khanna","Sreeleela","Krithi Shetty","Hansika","Shriya Saran","Priyamani","Sneha","Simran","Jyothika","Nithya Menen","Genelia","Bhoomika","Soundarya","Vijayashanti","Ramya Krishnan","Roja","Meena","Sridevi","Jayaprada","Savitri"] },
+    directors: { name: "Telugu Directors", telugu: "తెలుగు దర్శకులు", emoji: "🎥", words: ["SS Rajamouli","Trivikram","Sukumar","Koratala Siva","Boyapati Srinu","Puri Jagannadh","VV Vinayak","Srikanth Addala","Parasuram","Anil Ravipudi","Harish Shankar","Sandeep Reddy Vanga","Nag Ashwin","Sekhar Kammula","Tharun Bhascker","Maruthi","Hanu Raghavapudi","Vivek Athreya","Krish","Ram Gopal Varma","K Raghavendra Rao","Jandhyala","Bapu","K Viswanath"] },
+    songs: { name: "Telugu Songs", telugu: "తెలుగు పాటలు", emoji: "🎵", words: ["Srivalli","Naatu Naatu","Butta Bomma","Ramuloo Ramulaa","Samajavaragamana","Inkem Inkem","Seeti Maar","Dheevara","Oo Antava","Rangamma Mangamma","Dandalayya","Mind Block","Saranga Dariya","Nee Kannu Neeli Samudram","Choosi Chudangane","Pilla Ra","Vachinde","Ammadu Lets Do Kummudu","Gudilo Badilo","Dhimmak Kharab","Top Lesi Poddi","Pakka Local","Neeli Neeli Aakasam","Maguva Maguva","Saami Saami","Priyathama","Komuram Bheemudo","Chuttamalle","Ranjithame"] },
+    places: { name: "AP/TS Places", telugu: "ప్రదేశాలు", emoji: "🏛️", words: ["Hyderabad","Visakhapatnam","Vijayawada","Tirupati","Warangal","Guntur","Kakinada","Rajahmundry","Nellore","Kurnool","Anantapur","Kadapa","Nizamabad","Karimnagar","Khammam","Charminar","Golconda","Hussain Sagar","Ramoji Film City","Tank Bund","Hitec City","Gachibowli","Tirumala","Srisailam","Yadadri","Araku Valley","Borra Caves","Lambasingi","Papikondalu","Nagarjuna Sagar","Amaravathi","Simhachalam","Annavaram","Basara","Bhadrachalam","Secunderabad","Jubilee Hills","Banjara Hills"] },
+    games: { name: "Traditional Games", telugu: "ఆటలు", emoji: "🎯", words: ["Kabaddi","Kho Kho","Gilli Danda","Lagori","Carrom","Kite Flying","Marbles","Goti","Hopscotch","Hide and Seek","Chain","Statue","Seven Stones","Spinning Top","Lattu","Cricket","Football","Volleyball","Badminton","Chess","Ludo","Snakes Ladders","Cards","Rummy","Teen Patti","Antakshari","Dumb Charades","Tambola","Musical Chairs","Pass the Parcel","PUBG","Free Fire","Minecraft"] },
+    animals: { name: "Animals", telugu: "జంతువులు", emoji: "🦁", words: ["Puli","Simham","Enugu","Aaavu","Gorre","Meka","Kukka","Pilli","Koti","Eluka","Nakka","Pamu","Nemali","Kodi","Chiluka","Pitta","Kaaki","Guvva","Fish","Prawns","Deer","Horse","Donkey","Camel","Rabbit","Squirrel","Monkey","Bear","Wolf","Fox","Lion","Tiger","Elephant","Leopard","Peacock","Parrot","Crow","Eagle","Owl","Swan","Duck"] },
+    professions: { name: "Professions", telugu: "వృత్తులు", emoji: "👔", words: ["Doctor","Teacher","Engineer","Lawyer","Judge","Police","Soldier","Farmer","Fisherman","Carpenter","Blacksmith","Goldsmith","Potter","Weaver","Barber","Tailor","Cook","Driver","Pilot","Mechanic","Electrician","Plumber","Painter","Singer","Dancer","Actor","Director","Scientist","Professor","Nurse","Pharmacist","Dentist","Architect","Software Engineer","Manager","CEO","Banker","Accountant","Journalist","Photographer"] },
+    vehicles: { name: "Vehicles", telugu: "వాహనాలు", emoji: "🚗", words: ["Car","Bike","Scooter","Auto","Bus","Train","Metro","Cycle","Lorry","Truck","Van","Ambulance","Fire Engine","Jeep","SUV","Tractor","Airplane","Helicopter","Boat","Ship","Maruti","Hyundai","Toyota","Honda","Tata","Mahindra","BMW","Audi","Mercedes","Hero","TVS","Bajaj","Royal Enfield","Yamaha","Activa","Bullet","Splendor","Pulsar"] },
+    cricket: { name: "Cricket", telugu: "క్రికెట్", emoji: "🏏", words: ["Sachin Tendulkar","Virat Kohli","MS Dhoni","Rohit Sharma","Kapil Dev","Rahul Dravid","VVS Laxman","Sourav Ganguly","Yuvraj Singh","Jasprit Bumrah","Hardik Pandya","KL Rahul","Rishabh Pant","Shikhar Dhawan","IPL","CSK","MI","RCB","KKR","SRH","DC","GT","T20","ODI","Test","World Cup","Bat","Ball","Wicket","Six","Four","Century","Boundary","Bowled","Caught","LBW","Run Out","Umpire","Stadium"] },
+    fruits: { name: "Fruits & Vegetables", telugu: "పండ్లు కూరగాయలు", emoji: "🍎", words: ["Mango","Banana","Coconut","Papaya","Watermelon","Orange","Lemon","Pomegranate","Grapes","Apple","Guava","Jackfruit","Pineapple","Tomato","Potato","Onion","Garlic","Ginger","Carrot","Beetroot","Cabbage","Cauliflower","Brinjal","Ladies Finger","Drumstick","Beans","Peas","Corn","Cucumber","Pumpkin","Bitter Gourd","Spinach","Mint","Coriander","Green Chilli","Capsicum"] },
+    emotions: { name: "Emotions", telugu: "భావాలు", emoji: "😊", words: ["Happy","Sad","Angry","Fear","Love","Hate","Surprise","Hope","Trust","Courage","Peace","Excited","Boring","Confused","Nervous","Relaxed","Confident","Shy","Proud","Jealous","Grateful","Sorry","Worried"] },
+    colors: { name: "Colors", telugu: "రంగులు", emoji: "🎨", words: ["Red","Blue","Yellow","Green","Orange","Pink","Black","White","Grey","Brown","Purple","Violet","Maroon","Gold","Silver","Cream","Turquoise","Coral","Magenta","Lavender","Navy Blue","Sky Blue","Olive","Teal","Peach"] },
+    nature: { name: "Nature", telugu: "ప్రకృతి", emoji: "🌳", words: ["Tree","Flower","Leaf","Seed","Water","Wind","Fire","Sky","Clouds","Rain","Rainbow","Sun","Moon","Star","Earth","Ocean","River","Mountain","Forest","Desert","Beach","Waterfall","Lake","Valley"] },
+    relationships: { name: "Relationships", telugu: "బంధాలు", emoji: "👨‍👩‍👧‍👦", words: ["Father","Mother","Brother","Sister","Grandfather","Grandmother","Uncle","Aunt","Cousin","Son","Daughter","Husband","Wife","Friend","Neighbor"] }
+};
+
+let totalWords = 0;
+Object.values(categories).forEach(cat => totalWords += cat.words.length);
+
+// CONSTANTS
+const STORAGE_KEY = 'dongaatta';
+const MIN_PLAYERS = 3;
+const MAX_PLAYERS = 30;
+const WORD_COOLDOWN = 25;
+const POINTS = { CORRECT: 10, CREW_WIN: 5, WRONG_FOR_DONGA: 5, SKIP_FOR_DONGA: 3, DONGA_ESCAPE: 10 };
+
+// GAME STATE
+let game = {
+    mode: 'quick', players: [], playerNames: { quick: [], cat: [], setup: [] },
+    playerCounts: { quick: 4, cat: 4, setup: 4 }, dongaCounts: { quick: 1, cat: 1, setup: 1 },
+    dongaIndices: [], category: null, categoryName: '', secretWord: '',
+    timerEnabled: false, timerDuration: 45, timerInterval: null,
+    voteType: 'individual', allowSkip: false, enableScoring: true, dongaHintMode: true,
+    revealedPlayers: [], currentRevealPlayer: null, revealTapState: 0,
+    currentWord: '', currentRole: '', currentIsDonga: false,
+    votes: {}, votedPlayers: [], currentVoter: null, selectedVote: null,
+    startingPlayerIdx: null, roundNumber: 1, sessionScores: {},
+    sessionActive: false, roundHistory: [], sessionStats: { crewWins: 0, dongaWins: 0, totalRounds: 0 },
+    playerAvatars: {}
+};
+
+// AVATAR OPTIONS
+const avatarOptions = ['😀','😎','🤓','😇','🥳','🤩','😈','👻','🤖','👽','🦊','🐱','🐶','🦁','🐯','🐻','🐼','🐨','🦄','🐲','🎅','👸','🧙','🦸','🥷','👨‍🚀','👨‍🎤','👩‍🔬','🧑‍🍳','💀','🎃','🌟','🔥','💎','🎯','🎪','🎭','🎨','🎸','⚽'];
+
+// CUSTOM WORDS STORAGE
+function getCustomWords() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY + '_custom')) || []; } catch { return []; } }
+function saveCustomWords(words) { localStorage.setItem(STORAGE_KEY + '_custom', JSON.stringify(words)); }
+
+let settings = { soundEnabled: true, vibrationEnabled: true, theme: 'dark', language: 'en', dongaHint: true };
+let editState = { mode: null, index: null };
+let selectedCategory = null;
+
+// SOUND SYSTEM
+let audioCtx = null;
+function initAudio() { 
+    if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+function playSound(type) {
+    if (!settings.soundEnabled) return;
+    try {
+        initAudio();
+        const now = audioCtx.currentTime;
+        
+        switch(type) {
+            case 'tap': {
+                // Soft, pleasant click
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(1200, now);
+                osc.frequency.exponentialRampToValueAtTime(600, now + 0.03);
+                gain.gain.setValueAtTime(0.08, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.06);
+                break;
+            }
+            case 'reveal': {
+                // Magical reveal whoosh
+                const osc1 = audioCtx.createOscillator();
+                const osc2 = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc1.type = 'sine';
+                osc2.type = 'triangle';
+                osc1.frequency.setValueAtTime(300, now);
+                osc1.frequency.exponentialRampToValueAtTime(800, now + 0.15);
+                osc2.frequency.setValueAtTime(150, now);
+                osc2.frequency.exponentialRampToValueAtTime(400, now + 0.15);
+                gain.gain.setValueAtTime(0.12, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+                osc1.connect(gain);
+                osc2.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc1.start(now);
+                osc2.start(now);
+                osc1.stop(now + 0.2);
+                osc2.stop(now + 0.2);
+                break;
+            }
+            case 'success': {
+                // Happy success chime
+                [523, 659, 784].forEach((freq, i) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.value = freq;
+                    gain.gain.setValueAtTime(0.12, now + i * 0.1);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.2);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + i * 0.1);
+                    osc.stop(now + i * 0.1 + 0.2);
+                });
+                break;
+            }
+            case 'fail': {
+                // Dramatic low reveal
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(400, now);
+                osc.frequency.exponentialRampToValueAtTime(150, now + 0.3);
+                gain.gain.setValueAtTime(0.15, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.35);
+                break;
+            }
+            case 'timer': {
+                // Subtle tick
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.value = 880;
+                gain.gain.setValueAtTime(0.06, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.05);
+                break;
+            }
+            case 'victory': {
+                // Celebratory fanfare
+                const notes = [523, 659, 784, 1047, 784, 1047];
+                const times = [0, 0.1, 0.2, 0.3, 0.45, 0.55];
+                notes.forEach((freq, i) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.value = freq;
+                    gain.gain.setValueAtTime(0.12, now + times[i]);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + times[i] + 0.15);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + times[i]);
+                    osc.stop(now + times[i] + 0.15);
+                });
+                break;
+            }
+            case 'vote': {
+                // Confirmation ding
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(880, now);
+                osc.frequency.setValueAtTime(1100, now + 0.08);
+                gain.gain.setValueAtTime(0.1, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.15);
+                break;
+            }
+            case 'start': {
+                // Game start flourish
+                const notes = [392, 523, 659, 784];
+                notes.forEach((freq, i) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.value = freq;
+                    gain.gain.setValueAtTime(0.1, now + i * 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.12);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + i * 0.08);
+                    osc.stop(now + i * 0.08 + 0.12);
+                });
+                break;
+            }
+        }
+    } catch(e) { console.log('Sound error:', e); }
+}
+function vibrate(pattern) { if (settings.vibrationEnabled && navigator.vibrate) navigator.vibrate(pattern); }
+
+// THEME SYSTEM
+function setTheme(theme) {
+    playSound('tap');
+    settings.theme = theme;
+    document.documentElement.setAttribute('data-theme', theme === 'dark' ? '' : theme);
+    document.querySelectorAll('.theme-option').forEach(el => el.classList.toggle('active', el.dataset.theme === theme));
+    saveSettings();
+}
+
+// LANGUAGE SYSTEM
+const translations = {
+    en: {
+        logo: '🎭 Donga Atta',
+        tagline: 'Telugu Fun Game • Family & Friends',
+        quickStart: '⚡ Quick Start',
+        quickStartDesc: 'Jump right in with random words!',
+        pickCategory: '🎯 Pick Category',
+        pickCategoryDesc: 'Choose your favorite topic',
+        fullSetup: '⚙️ Full Setup',
+        fullSetupDesc: 'Timer, scoring & all options',
+        howToPlay: '📖 How to Play',
+        stats: '📊 Stats',
+        settings: '⚙️ Settings',
+        howManyPlayers: '👥 How many players?',
+        playerNames: '✏️ Player Names',
+        tapToEdit: '(tap to edit)',
+        dongalu: '🕵️ Dongalu',
+        numDongalu: 'Number of Dongalu',
+        voting: '🗳️ Voting',
+        individualVoting: '🙋 Individual Voting',
+        groupVoting: '🗣️ Group Voting',
+        startGame: '🎮 Start Game',
+        category: '📂 Category',
+        selectCategory: '📂 Select Category',
+        timer: '⏱️ Timer',
+        enableTimer: 'Enable Timer',
+        duration: 'Duration',
+        allowSkip: 'Allow Skip Vote',
+        scoring: '📊 Scoring',
+        enablePoints: 'Enable Points',
+        wordDistribution: '🎴 Word Distribution',
+        tapToSee: 'Tap your name to see your word secretly',
+        allReady: '✅ All Ready!',
+        yourTurn: 'Your turn',
+        tapToReveal: '🔒 TAP TO REVEAL',
+        tapToSeeWord: '👆 Tap to see your word',
+        tapToHide: '👆 Tap to hide',
+        firstToSpeak: 'First to speak',
+        startsDiscussion: 'This player starts the discussion!',
+        startDiscussion: '💬 Start Discussion',
+        discussion: '💬 Discussion',
+        describeWord: '🗣️ Describe your word without saying it!',
+        findDonga: '🕵️ Find the Donga among you!',
+        peekWord: '👁️ Peek at your word',
+        startVoting: '🗳️ Start Voting',
+        voteForDonga: '🗳️ Vote for Donga',
+        whoIsDonga: 'Who is the Donga?',
+        confirmVote: 'Confirm Vote',
+        skipVote: 'Skip Vote',
+        revealResults: '🎉 Reveal Results',
+        crewWins: '🎉 Crew Wins!',
+        dongaWins: '🕵️ Donga Wins!',
+        dongaCaught: 'Donga was caught!',
+        dongaEscaped: 'Donga escaped!',
+        secretWord: 'The Secret Word Was',
+        donga: '🕵️ Donga',
+        crewMembers: '👥 Crew Members',
+        roundScores: '📊 Round Scores',
+        leaderboard: '🏆 Leaderboard',
+        playAgain: '🔄 Play Again',
+        shareStats: '📊 Share Stats',
+        history: '📜 History',
+        endSession: '🏠 End Session',
+        theme: '🎨 Theme',
+        soundEffects: '🔊 Sound Effects',
+        enableSounds: 'Enable Sounds',
+        vibration: '📳 Vibration',
+        enableVibration: 'Enable Vibration',
+        language: '🌐 Language',
+        data: '🗑️ Data',
+        clearAllData: 'Clear All Data',
+        crew: 'CREW',
+        dongaRole: 'DONGA'
+    },
+    te: {
+        logo: '🎭 దొంగ ఆట',
+        tagline: 'తెలుగు ఆట • కుటుంబం & స్నేహితులు',
+        quickStart: '⚡ త్వరగా ప్రారంభం',
+        quickStartDesc: 'యాదృచ్ఛిక పదాలతో ఆడండి!',
+        pickCategory: '🎯 వర్గం ఎంచుకోండి',
+        pickCategoryDesc: 'మీకు ఇష్టమైన అంశం ఎంచుకోండి',
+        fullSetup: '⚙️ పూర్తి సెటప్',
+        fullSetupDesc: 'టైమర్, స్కోరింగ్ & అన్ని ఆప్షన్లు',
+        howToPlay: '📖 ఎలా ఆడాలి',
+        stats: '📊 గణాంకాలు',
+        settings: '⚙️ సెట్టింగ్స్',
+        howManyPlayers: '👥 ఎంత మంది ఆటగాళ్లు?',
+        playerNames: '✏️ ఆటగాళ్ల పేర్లు',
+        tapToEdit: '(మార్చడానికి నొక్కండి)',
+        dongalu: '🕵️ దొంగలు',
+        numDongalu: 'దొంగల సంఖ్య',
+        voting: '🗳️ ఓటింగ్',
+        individualVoting: '🙋 వ్యక్తిగత ఓటింగ్',
+        groupVoting: '🗣️ గ్రూప్ ఓటింగ్',
+        startGame: '🎮 ఆట ప్రారంభం',
+        category: '📂 వర్గం',
+        selectCategory: '📂 వర్గం ఎంచుకోండి',
+        timer: '⏱️ టైమర్',
+        enableTimer: 'టైమర్ ఆన్ చేయండి',
+        duration: 'సమయం',
+        allowSkip: 'స్కిప్ ఓటు అనుమతించు',
+        scoring: '📊 స్కోరింగ్',
+        enablePoints: 'పాయింట్లు ఆన్ చేయండి',
+        wordDistribution: '🎴 పద పంపిణీ',
+        tapToSee: 'మీ పదం చూడటానికి మీ పేరు నొక్కండి',
+        allReady: '✅ అందరూ సిద్ధం!',
+        yourTurn: 'మీ వంతు',
+        tapToReveal: '🔒 చూడటానికి నొక్కండి',
+        tapToSeeWord: '👆 మీ పదం చూడటానికి నొక్కండి',
+        tapToHide: '👆 దాచడానికి నొక్కండి',
+        firstToSpeak: 'మొదట మాట్లాడే వారు',
+        startsDiscussion: 'ఈ ఆటగాడు చర్చ ప్రారంభిస్తారు!',
+        startDiscussion: '💬 చర్చ ప్రారంభం',
+        discussion: '💬 చర్చ',
+        describeWord: '🗣️ పదం చెప్పకుండా వివరించండి!',
+        findDonga: '🕵️ మీలో దొంగను కనుగొనండి!',
+        peekWord: '👁️ మీ పదం చూడండి',
+        startVoting: '🗳️ ఓటింగ్ ప్రారంభం',
+        voteForDonga: '🗳️ దొంగకు ఓటు వేయండి',
+        whoIsDonga: 'దొంగ ఎవరు?',
+        confirmVote: 'ఓటు నిర్ధారించు',
+        skipVote: 'ఓటు స్కిప్',
+        revealResults: '🎉 ఫలితాలు చూపించు',
+        crewWins: '🎉 క్రూ గెలిచింది!',
+        dongaWins: '🕵️ దొంగ గెలిచాడు!',
+        dongaCaught: 'దొంగ పట్టుబడ్డాడు!',
+        dongaEscaped: 'దొంగ తప్పించుకున్నాడు!',
+        secretWord: 'రహస్య పదం',
+        donga: '🕵️ దొంగ',
+        crewMembers: '👥 క్రూ సభ్యులు',
+        roundScores: '📊 రౌండ్ స్కోర్లు',
+        leaderboard: '🏆 లీడర్‌బోర్డ్',
+        playAgain: '🔄 మళ్ళీ ఆడండి',
+        shareStats: '📊 షేర్ చేయండి',
+        history: '📜 చరిత్ర',
+        endSession: '🏠 ముగించు',
+        theme: '🎨 థీమ్',
+        soundEffects: '🔊 సౌండ్ ఎఫెక్ట్స్',
+        enableSounds: 'సౌండ్స్ ఆన్',
+        vibration: '📳 వైబ్రేషన్',
+        enableVibration: 'వైబ్రేషన్ ఆన్',
+        language: '🌐 భాష',
+        data: '🗑️ డేటా',
+        clearAllData: 'అన్ని డేటా క్లియర్',
+        crew: 'క్రూ',
+        dongaRole: 'దొంగ'
+    }
+};
+
+function t(key) { return translations[settings.language][key] || translations.en[key] || key; }
+
+function setLanguage(lang) {
+    playSound('tap');
+    settings.language = lang;
+    document.querySelectorAll('.lang-option').forEach(el => el.classList.toggle('active', el.dataset.lang === lang));
+    saveSettings();
+    applyLanguage();
+}
+
+function applyLanguage() {
+    // Update main UI elements
+    document.querySelector('#homeScreen .logo').textContent = t('logo');
+    document.querySelector('#homeScreen .tagline').textContent = t('tagline');
+    
+    // Update mode cards
+    const modeCards = document.querySelectorAll('#homeScreen .mode-card');
+    if (modeCards[0]) { modeCards[0].querySelector('.card-title').textContent = t('quickStart'); modeCards[0].querySelector('.mode-description').textContent = t('quickStartDesc'); }
+    if (modeCards[1]) { modeCards[1].querySelector('.card-title').textContent = t('pickCategory'); modeCards[1].querySelector('.mode-description').textContent = t('pickCategoryDesc'); }
+    if (modeCards[2]) { modeCards[2].querySelector('.card-title').textContent = t('fullSetup'); modeCards[2].querySelector('.mode-description').textContent = t('fullSetupDesc'); }
+    
+    // Re-populate categories with correct language
+    populateCategories();
+}
+
+// UTILITY
+function showScreen(id) { playSound('tap'); document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); document.getElementById(id).classList.add('active'); document.getElementById('sessionBanner').style.display = (game.sessionActive && id === 'homeScreen') ? 'flex' : 'none'; }
+function showToast(msg, type = '') { const existing = document.querySelector('.toast'); if (existing) existing.remove(); const toast = document.createElement('div'); toast.className = 'toast ' + type; toast.textContent = msg; document.body.appendChild(toast); requestAnimationFrame(() => { toast.classList.add('show'); setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 250); }, 2000); }); }
+function isDuplicateName(name, list, excludeIdx = -1) { const lower = name.toLowerCase().trim(); return list.some((n, i) => i !== excludeIdx && n.toLowerCase().trim() === lower); }
+
+// CONFETTI
+function showConfetti() { const container = document.getElementById('confettiContainer'); container.innerHTML = ''; const colors = ['#e94560', '#00d4aa', '#ffc107', '#7b2cbf', '#fff']; for (let i = 0; i < 50; i++) { const piece = document.createElement('div'); piece.className = 'confetti-piece'; piece.style.left = Math.random() * 100 + '%'; piece.style.background = colors[Math.floor(Math.random() * colors.length)]; piece.style.animationDelay = Math.random() * 2 + 's'; container.appendChild(piece); } setTimeout(() => container.innerHTML = '', 4000); }
+
+
+// STORAGE
+function getWordHistory() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY + '_history')) || {}; } catch { return {}; } }
+function saveWordHistory(h) { localStorage.setItem(STORAGE_KEY + '_history', JSON.stringify(h)); }
+function getSmartWord(catKey) {
+    const cat = categories[catKey]; if (!cat) return null;
+    const history = getWordHistory(); let catHistory = history[catKey] || [];
+    const available = cat.words.filter(w => !catHistory.includes(w));
+    if (available.length === 0) { catHistory = []; history[catKey] = []; saveWordHistory(history); }
+    const pool = available.length > 0 ? available : cat.words;
+    const word = pool[Math.floor(Math.random() * pool.length)];
+    catHistory.push(word); if (catHistory.length > WORD_COOLDOWN) catHistory.shift();
+    history[catKey] = catHistory; saveWordHistory(history); return word;
+}
+function loadSettings() { 
+    try { 
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY + '_settings')); 
+        if (saved) settings = { ...settings, ...saved }; 
+        document.getElementById('soundToggle').checked = settings.soundEnabled; 
+        document.getElementById('vibrationToggle').checked = settings.vibrationEnabled;
+        document.getElementById('dongaHintToggle').checked = settings.dongaHint !== false;
+        if (settings.theme && settings.theme !== 'dark') document.documentElement.setAttribute('data-theme', settings.theme);
+        document.querySelectorAll('.theme-option').forEach(el => el.classList.toggle('active', el.dataset.theme === (settings.theme || 'dark')));
+        document.querySelectorAll('.lang-option').forEach(el => el.classList.toggle('active', el.dataset.lang === (settings.language || 'en')));
+        if (settings.language === 'te') applyLanguage();
+    } catch {} 
+}
+function saveSettings() { localStorage.setItem(STORAGE_KEY + '_settings', JSON.stringify(settings)); }
+function toggleSound() { settings.soundEnabled = document.getElementById('soundToggle').checked; saveSettings(); if (settings.soundEnabled) playSound('tap'); }
+function toggleVibration() { settings.vibrationEnabled = document.getElementById('vibrationToggle').checked; saveSettings(); if (settings.vibrationEnabled) vibrate(50); }
+function toggleDongaHint() { settings.dongaHint = document.getElementById('dongaHintToggle').checked; saveSettings(); }
+
+// PLAYER MANAGEMENT
+function generatePlayerNames(mode) {
+    const count = game.playerCounts[mode];
+    const current = game.playerNames[mode];
+    const newNames = [];
+    for (let i = 0; i < count; i++) {
+        if (i < current.length && current[i] && !current[i].startsWith('Player ')) newNames.push(current[i]);
+        else newNames.push('Player ' + (i + 1));
+    }
+    game.playerNames[mode] = newNames;
+    renderPlayerList(mode);
+    updateDongaLimits(mode);
+}
+
+function renderPlayerList(mode) {
+    const list = document.getElementById(mode + 'PlayerList');
+    list.innerHTML = game.playerNames[mode].map((name, i) => {
+        const avatar = game.playerAvatars[name] || '';
+        return '<div class="player-item editable"><div class="player-num" onclick="showAvatarPicker(\'' + name + '\',\'' + mode + '\')" style="cursor:pointer;">' + (avatar || (i + 1)) + '</div><div class="player-name" onclick="editPlayerName(\'' + mode + '\',' + i + '\')">' + name + '</div><span class="player-edit" onclick="editPlayerName(\'' + mode + '\',' + i + ')">✏️</span></div>';
+    }).join('');
+}
+
+function changePlayerCount(mode, delta) {
+    const newCount = game.playerCounts[mode] + delta;
+    if (newCount >= MIN_PLAYERS && newCount <= MAX_PLAYERS) {
+        game.playerCounts[mode] = newCount;
+        document.getElementById(mode + 'PlayerCount').textContent = newCount;
+        generatePlayerNames(mode);
+    }
+}
+
+function updateDongaLimits(mode) {
+    const n = game.playerCounts[mode];
+    const min = n > 10 ? 2 : 1;
+    const max = Math.max(1, n - 2);
+    game.dongaCounts[mode] = Math.max(min, Math.min(game.dongaCounts[mode], max));
+    document.getElementById(mode + 'DongaCount').textContent = game.dongaCounts[mode];
+    document.getElementById(mode + 'DongaInfo').textContent = min + '-' + max + ' allowed';
+    if (mode === 'cat') document.getElementById('catStartBtn').disabled = !selectedCategory;
+}
+
+function changeDongaCount(mode, delta) {
+    const n = game.playerCounts[mode], min = n > 10 ? 2 : 1, max = Math.max(1, n - 2);
+    const newCount = game.dongaCounts[mode] + delta;
+    if (newCount >= min && newCount <= max) { game.dongaCounts[mode] = newCount; document.getElementById(mode + 'DongaCount').textContent = newCount; }
+}
+
+function editPlayerName(mode, idx) {
+    playSound('tap'); editState = { mode, index: idx };
+    document.getElementById('editPlayerInput').value = game.playerNames[mode][idx];
+    document.getElementById('editPlayerModal').style.display = 'flex';
+    setTimeout(() => document.getElementById('editPlayerInput').focus(), 100);
+}
+
+function hideEditModal() { document.getElementById('editPlayerModal').style.display = 'none'; editState = { mode: null, index: null }; }
+
+function saveEditedName() {
+    const newName = document.getElementById('editPlayerInput').value.trim();
+    if (!newName) { showToast('Name cannot be empty', 'error'); return; }
+    if (newName.length > 15) { showToast('Name too long', 'error'); return; }
+    if (editState.mode === 'midgame') {
+        if (isDuplicateName(newName, game.players, editState.index)) { showToast('Name exists!', 'error'); return; }
+        const oldName = game.players[editState.index];
+        game.players[editState.index] = newName;
+        if (game.sessionScores[oldName] !== undefined) { game.sessionScores[newName] = game.sessionScores[oldName]; delete game.sessionScores[oldName]; }
+        renderManagerPlayerList();
+    } else {
+        if (isDuplicateName(newName, game.playerNames[editState.mode], editState.index)) { showToast('Name exists!', 'error'); return; }
+        game.playerNames[editState.mode][editState.index] = newName;
+        renderPlayerList(editState.mode);
+    }
+    hideEditModal(); showToast('Updated!', 'success');
+}
+
+function showPlayerManager() { playSound('tap'); renderManagerPlayerList(); document.getElementById('playerManagerModal').style.display = 'flex'; }
+function hidePlayerManager() { document.getElementById('playerManagerModal').style.display = 'none'; }
+
+function renderManagerPlayerList() {
+    document.getElementById('managerPlayerList').innerHTML = game.players.map((name, i) => {
+        const isDonga = game.dongaIndices.includes(i);
+        const canRemove = game.players.length > MIN_PLAYERS && !(isDonga && game.dongaIndices.length <= 1);
+        return '<div class="manager-item"><div class="player-num">' + (i + 1) + '</div><div class="player-name" style="flex:1;">' + name + (isDonga ? ' 🕵️' : '') + '</div><div style="display:flex;gap:6px;"><button class="action-btn" onclick="editMidGamePlayer(' + i + ')">✏️</button>' + (canRemove ? '<button class="action-btn" onclick="removeMidGamePlayer(' + i + ')">×</button>' : '') + '</div></div>';
+    }).join('');
+}
+
+function editMidGamePlayer(idx) { editState = { mode: 'midgame', index: idx }; document.getElementById('editPlayerInput').value = game.players[idx]; document.getElementById('editPlayerModal').style.display = 'flex'; }
+
+function removeMidGamePlayer(idx) {
+    if (game.players.length <= MIN_PLAYERS) { showToast('Min ' + MIN_PLAYERS + ' players', 'error'); return; }
+    if (game.dongaIndices.includes(idx) && game.dongaIndices.length <= 1) { showToast('Cannot remove last Donga', 'error'); return; }
+    const removed = game.players[idx];
+    game.players.splice(idx, 1);
+    game.dongaIndices = game.dongaIndices.filter(di => di !== idx).map(di => di > idx ? di - 1 : di);
+    delete game.sessionScores[removed];
+    renderManagerPlayerList(); showToast(removed + ' removed', 'success');
+}
+
+function addMidGamePlayer(e) {
+    e.preventDefault();
+    const input = document.getElementById('midGamePlayerInput'), name = input.value.trim();
+    if (!name || name.length > 15) return;
+    if (isDuplicateName(name, game.players)) { showToast('Name exists!', 'error'); return; }
+    game.players.push(name);
+    const scores = Object.values(game.sessionScores);
+    game.sessionScores[name] = scores.length > 0 ? Math.max(0, Math.min(...scores)) : 0;
+    input.value = ''; renderManagerPlayerList(); showToast(name + ' joined!', 'success');
+}
+
+// CATEGORY
+function populateCategories() {
+    const grid = document.getElementById('categoryGrid'), select = document.getElementById('setupCategorySelect');
+    const customWords = getCustomWords();
+    let gridHTML = '', selectHTML = '<option value="random">🎲 ' + (settings.language === 'te' ? 'యాదృచ్ఛిక' : 'Random') + '</option>';
+    
+    // Add custom words category if exists
+    if (customWords.length >= 3) {
+        const customName = settings.language === 'te' ? 'మీ పదాలు' : 'Your Words';
+        gridHTML += '<div class="category-item" data-key="custom" onclick="selectCategory(\'custom\',this)" style="border-color:var(--accent-gold);"><div class="category-emoji">⭐</div><div class="category-name">' + customName + '</div><div class="category-count">' + customWords.length + '</div></div>';
+        selectHTML += '<option value="custom">⭐ ' + customName + '</option>';
+    }
+    
+    Object.entries(categories).forEach(([k, c]) => {
+        const displayName = settings.language === 'te' ? c.telugu : c.name;
+        gridHTML += '<div class="category-item" data-key="' + k + '" onclick="selectCategory(\'' + k + '\',this)"><div class="category-emoji">' + c.emoji + '</div><div class="category-name">' + displayName + '</div><div class="category-count">' + c.words.length + '</div></div>';
+        selectHTML += '<option value="' + k + '">' + c.emoji + ' ' + displayName + '</option>';
+    });
+    grid.innerHTML = gridHTML; select.innerHTML = selectHTML;
+    const customCount = customWords.length >= 3 ? customWords.length : 0;
+    document.getElementById('totalWordsDisplay').textContent = (totalWords + customCount) + (settings.language === 'te' ? ' పదాలు • ' : ' words • ') + (Object.keys(categories).length + (customCount > 0 ? 1 : 0)) + (settings.language === 'te' ? ' వర్గాలు' : ' categories');
+}
+
+function selectCategory(key, el) { playSound('tap'); document.querySelectorAll('.category-item').forEach(i => i.classList.remove('selected')); el.classList.add('selected'); selectedCategory = key; document.getElementById('catStartBtn').disabled = false; }
+
+function toggleTimerOptions() { document.getElementById('timerOptions').style.display = document.getElementById('timerToggle').checked ? 'block' : 'none'; }
+function initMode(mode) { playSound('tap'); generatePlayerNames(mode); showScreen(mode === 'quick' ? 'quickStartScreen' : mode === 'cat' ? 'categoryScreen' : 'setupScreen'); }
+
+// GAME START
+function startGame(mode) {
+    playSound('start'); vibrate(100);
+    game.mode = mode; game.players = [...game.playerNames[mode]]; game.dongaCount = game.dongaCounts[mode];
+    game.dongaHintMode = settings.dongaHint !== false; // Use global setting
+    if (mode === 'quick') { game.category = 'random'; game.timerEnabled = false; game.voteType = document.getElementById('quickVoteType').value; game.allowSkip = true; game.enableScoring = true; }
+    else if (mode === 'cat') { game.category = selectedCategory; game.timerEnabled = false; game.voteType = 'individual'; game.allowSkip = true; game.enableScoring = true; }
+    else { game.category = document.getElementById('setupCategorySelect').value; game.timerEnabled = document.getElementById('timerToggle').checked; game.timerDuration = parseInt(document.getElementById('timerDuration').value); game.voteType = document.getElementById('setupVoteType').value; game.allowSkip = document.getElementById('allowSkipToggle').checked; game.enableScoring = document.getElementById('scoringToggle').checked; }
+    
+    // Handle custom words category
+    let catKey, catEmoji;
+    if (game.category === 'custom') {
+        const customWords = getCustomWords();
+        game.secretWord = customWords[Math.floor(Math.random() * customWords.length)];
+        game.categoryName = settings.language === 'te' ? 'మీ పదాలు' : 'Your Words';
+        catEmoji = '⭐';
+    } else if (game.category === 'random') {
+        catKey = Object.keys(categories)[Math.floor(Math.random() * Object.keys(categories).length)];
+        game.secretWord = getSmartWord(catKey);
+        game.categoryName = settings.language === 'te' ? categories[catKey].telugu : categories[catKey].name;
+        catEmoji = categories[catKey].emoji;
+    } else {
+        catKey = game.category;
+        game.secretWord = getSmartWord(catKey);
+        game.categoryName = settings.language === 'te' ? categories[catKey].telugu : categories[catKey].name;
+        catEmoji = categories[catKey].emoji;
+    }
+    game.categoryEmoji = catEmoji || '📂';
+    
+    const indices = [...Array(game.players.length).keys()].sort(() => Math.random() - 0.5);
+    game.dongaIndices = indices.slice(0, game.dongaCount);
+    game.revealedPlayers = []; game.votes = {}; game.votedPlayers = []; game.selectedVote = null; game.revealTapState = 0;
+    if (!game.sessionActive) { game.sessionActive = true; game.roundNumber = 1; game.sessionScores = {}; game.roundHistory = []; game.sessionStats = { crewWins: 0, dongaWins: 0, totalRounds: 0 }; game.players.forEach(p => game.sessionScores[p] = 0); }
+    document.getElementById('currentRound').textContent = game.roundNumber;
+    showRevealList(); showScreen('revealScreen');
+}
+
+function showRevealList() {
+    document.getElementById('revealPlayers').innerHTML = game.players.map((p, i) => {
+        const avatar = game.playerAvatars[p] || '';
+        const display = avatar ? avatar + ' ' + p : p;
+        return '<div class="reveal-player-item ' + (game.revealedPlayers.includes(i) ? 'done' : '') + '" onclick="' + (game.revealedPlayers.includes(i) ? '' : 'revealFor(' + i + ')') + '"><div class="player-num">' + (avatar || (i + 1)) + '</div><div class="player-name">' + p + '</div><div>' + (game.revealedPlayers.includes(i) ? '✓' : '') + '</div></div>';
+    }).join('');
+    document.getElementById('startDiscussBtn').style.display = game.revealedPlayers.length === game.players.length ? 'block' : 'none';
+}
+
+function revealFor(i) {
+    playSound('reveal'); vibrate(50);
+    game.currentRevealPlayer = i; game.revealTapState = 0;
+    const isDonga = game.dongaIndices.includes(i);
+    const avatar = game.playerAvatars[game.players[i]] || '';
+    document.getElementById('revealPlayerName').textContent = (avatar ? avatar + ' ' : '') + game.players[i];
+    document.getElementById('revealCategory').textContent = game.categoryName;
+    document.getElementById('revealRole').textContent = '🔒 TAP TO REVEAL';
+    document.getElementById('revealRole').style.color = 'var(--accent-gold)';
+    document.getElementById('revealWord').textContent = '• • • • •';
+    document.getElementById('revealWord').className = 'reveal-word';
+    document.getElementById('revealWord').style.color = 'var(--text-muted)';
+    document.getElementById('revealHint').textContent = settings.language === 'te' ? '👆 మీ పదం చూడటానికి నొక్కండి' : '👆 Tap to see your word';
+    
+    // Donga hint mode - show category hint instead of just "DONGA"
+    if (isDonga && game.dongaHintMode) {
+        const hint = game.categoryEmoji + ' ' + game.categoryName;
+        game.currentWord = settings.language === 'te' ? 'దొంగ\n' + hint : 'DONGA\n' + hint;
+    } else if (isDonga) {
+        game.currentWord = settings.language === 'te' ? 'దొంగ' : 'DONGA';
+    } else {
+        game.currentWord = game.secretWord;
+    }
+    game.currentRole = isDonga ? (settings.language === 'te' ? '🕵️ దొంగ' : '🕵️ DONGA') : (settings.language === 'te' ? '👤 క్రూ' : '👤 CREW');
+    game.currentIsDonga = isDonga;
+    showScreen('wordRevealScreen');
+}
+
+function handleRevealTap() {
+    if (game.revealTapState === 0) {
+        playSound('reveal'); vibrate(30); game.revealTapState = 1;
+        document.getElementById('revealRole').textContent = game.currentRole;
+        document.getElementById('revealRole').style.color = 'var(--text-secondary)';
+        document.getElementById('revealWord').textContent = game.currentWord;
+        document.getElementById('revealWord').className = 'reveal-word' + (game.currentIsDonga ? ' donga' : '');
+        document.getElementById('revealWord').style.color = game.currentIsDonga ? 'var(--accent-primary)' : 'var(--text-primary)';
+        document.getElementById('revealHint').textContent = '👆 Tap to hide';
+    } else { hideWord(); }
+}
+
+function hideWord() { playSound('tap'); if (!game.revealedPlayers.includes(game.currentRevealPlayer)) game.revealedPlayers.push(game.currentRevealPlayer); game.revealTapState = 0; showRevealList(); showScreen('revealScreen'); }
+
+function showStartingPlayer() {
+    playSound('success'); vibrate(100);
+    const arr = new Uint32Array(1); if (window.crypto) window.crypto.getRandomValues(arr);
+    game.startingPlayerIdx = arr[0] % game.players.length;
+    document.getElementById('startingPlayerName').textContent = game.players[game.startingPlayerIdx];
+    showScreen('startingPlayerScreen');
+}
+
+function goToDiscussion() {
+    playSound('tap');
+    document.getElementById('startingReminder').innerHTML = '🎲 <strong>' + game.players[game.startingPlayerIdx] + '</strong> starts!';
+    document.getElementById('peekList').innerHTML = game.players.map((p, i) => '<div class="reveal-player-item" onclick="peekFor(' + i + ')"><div class="player-num">' + (i + 1) + '</div><div class="player-name">' + p + '</div><div>👁️</div></div>').join('');
+    document.getElementById('timerCard').style.display = game.timerEnabled ? 'block' : 'none';
+    if (game.timerEnabled) startTimer();
+    showScreen('discussionScreen');
+}
+
+function startTimer() {
+    let time = game.timerDuration;
+    document.getElementById('timerDisplay').textContent = time;
+    document.getElementById('timerBar').style.width = '100%';
+    if (game.timerInterval) clearInterval(game.timerInterval);
+    game.timerInterval = setInterval(() => {
+        time--;
+        document.getElementById('timerDisplay').textContent = time;
+        document.getElementById('timerBar').style.width = (time / game.timerDuration * 100) + '%';
+        document.getElementById('timerDisplay').className = 'timer-display' + (time <= 10 ? ' danger' : time <= 20 ? ' warning' : '');
+        if (time <= 10) playSound('timer');
+        if (time <= 0) { clearInterval(game.timerInterval); startVoting(); }
+    }, 1000);
+}
+
+function peekFor(i) {
+    playSound('reveal');
+    const isDonga = game.dongaIndices.includes(i);
+    document.getElementById('peekPlayerName').textContent = game.players[i];
+    document.getElementById('peekRole').textContent = isDonga ? '🕵️ DONGA' : '👤 CREW';
+    document.getElementById('peekWord').textContent = isDonga ? 'DONGA' : game.secretWord;
+    document.getElementById('peekWord').className = 'reveal-word' + (isDonga ? ' donga' : '');
+    showScreen('peekScreen');
+}
+
+function hidePeek() { playSound('tap'); showScreen('discussionScreen'); }
+
+// VOTING
+function startVoting() {
+    playSound('tap'); if (game.timerInterval) clearInterval(game.timerInterval);
+    game.votes = {}; game.votedPlayers = []; game.selectedVote = null;
+    if (game.voteType === 'individual') {
+        document.getElementById('voteInstruction').textContent = 'Each player taps their name to vote';
+        document.getElementById('votePlayerListSection').style.display = 'block';
+        document.getElementById('groupVoteSection').style.display = 'none';
+        document.getElementById('revealResultsBtn').style.display = 'none';
+        document.getElementById('groupConfirmBtn').style.display = 'none';
+        document.getElementById('groupSkipBtn').style.display = 'none';
+        updateVoteList();
+    } else {
+        document.getElementById('voteInstruction').textContent = 'Discuss and select the Donga';
+        document.getElementById('votePlayerListSection').style.display = 'none';
+        document.getElementById('groupVoteSection').style.display = 'block';
+        document.getElementById('groupVoteGrid').innerHTML = game.players.map((p, i) => '<div class="vote-option" onclick="selectGroupVote(' + i + ',this)">' + p + '</div>').join('');
+        document.getElementById('revealResultsBtn').style.display = 'none';
+        document.getElementById('groupConfirmBtn').style.display = 'block';
+        document.getElementById('groupConfirmBtn').disabled = true;
+        document.getElementById('groupSkipBtn').style.display = game.allowSkip ? 'block' : 'none';
+    }
+    showScreen('votingScreen');
+}
+
+function updateVoteList() {
+    document.getElementById('votePlayerList').innerHTML = game.players.map((p, i) => '<div class="vote-player-item ' + (game.votedPlayers.includes(i) ? 'voted' : '') + '" onclick="' + (game.votedPlayers.includes(i) ? '' : 'selectVoter(' + i + ')') + '"><div class="player-num">' + (i + 1) + '</div><div class="player-name">' + p + '</div><div>' + (game.votedPlayers.includes(i) ? '✓' : '') + '</div></div>').join('');
+    document.getElementById('revealResultsBtn').style.display = game.votedPlayers.length === game.players.length ? 'block' : 'none';
+}
+
+function selectVoter(i) {
+    playSound('tap'); game.currentVoter = i; game.selectedVote = null;
+    document.getElementById('voterName').textContent = game.players[i];
+    document.getElementById('indVoteGrid').innerHTML = game.players.map((p, j) => j === i ? '' : '<div class="vote-option" onclick="selectIndVote(' + j + ',this)">' + p + '</div>').join('');
+    document.getElementById('indSkipBtn').style.display = game.allowSkip ? 'block' : 'none';
+    document.getElementById('indConfirmBtn').disabled = true;
+    showScreen('indVoteScreen');
+}
+
+function selectIndVote(j, el) { playSound('tap'); document.querySelectorAll('#indVoteGrid .vote-option').forEach(o => o.classList.remove('selected')); el.classList.add('selected'); game.selectedVote = j; document.getElementById('indConfirmBtn').disabled = false; }
+
+function submitIndVote(skip) {
+    playSound('vote');
+    game.votes[game.currentVoter] = skip === -1 ? -1 : game.selectedVote;
+    game.votedPlayers.push(game.currentVoter);
+    updateVoteList(); showScreen('votingScreen');
+}
+
+function selectGroupVote(i, el) { playSound('tap'); document.querySelectorAll('#groupVoteGrid .vote-option').forEach(o => o.classList.remove('selected')); el.classList.add('selected'); game.selectedVote = i; document.getElementById('groupConfirmBtn').disabled = false; }
+
+function confirmGroupVote() { playSound('vote'); if (game.selectedVote === null) return; game.players.forEach((_, i) => game.votes[i] = game.selectedVote); showResults(); }
+function skipGroupVote() { playSound('tap'); game.players.forEach((_, i) => game.votes[i] = -1); showResults(); }
+
+function skipToReveal() {
+    playSound('tap');
+    document.getElementById('resultsOutcome').textContent = '🎭 Round Complete!';
+    document.getElementById('resultsOutcome').className = 'results-outcome';
+    document.getElementById('resultsOutcome').style.color = 'var(--accent-gold)';
+    document.getElementById('resultsSub').textContent = 'Voting skipped';
+    document.getElementById('resultsWord').textContent = game.secretWord;
+    document.getElementById('resultsDongas').innerHTML = game.dongaIndices.map(i => '<span class="results-player donga">' + game.players[i] + '</span>').join('');
+    document.getElementById('resultsCrew').innerHTML = game.players.filter((_, i) => !game.dongaIndices.includes(i)).map(p => '<span class="results-player crew">' + p + '</span>').join('');
+    document.getElementById('scoreCard').style.display = 'none';
+    displayLeaderboard(); showScreen('resultsScreen');
+}
+
+// SCORING
+function calculateScores(crewWins) {
+    const scores = {}; game.players.forEach(p => scores[p] = 0);
+    if (game.voteType === 'individual') {
+        Object.entries(game.votes).forEach(([vi, voted]) => {
+            const voterIdx = parseInt(vi), isDonga = game.dongaIndices.includes(voterIdx);
+            if (!isDonga) {
+                if (voted === -1) game.dongaIndices.forEach(di => scores[game.players[di]] += POINTS.SKIP_FOR_DONGA);
+                else if (game.dongaIndices.includes(voted)) scores[game.players[voterIdx]] += POINTS.CORRECT;
+                else game.dongaIndices.forEach(di => scores[game.players[di]] += POINTS.WRONG_FOR_DONGA);
+            }
+        });
+        if (crewWins) game.players.forEach((p, i) => { if (!game.dongaIndices.includes(i)) scores[p] += POINTS.CREW_WIN; });
+        else game.dongaIndices.forEach(di => scores[game.players[di]] += POINTS.DONGA_ESCAPE);
+    } else {
+        if (crewWins) game.players.forEach((p, i) => { if (!game.dongaIndices.includes(i)) scores[p] += POINTS.CORRECT + POINTS.CREW_WIN; });
+        else game.dongaIndices.forEach(di => scores[game.players[di]] += POINTS.DONGA_ESCAPE);
+    }
+    return scores;
+}
+
+function updateSessionScores(rs) { Object.entries(rs).forEach(([n, p]) => game.sessionScores[n] = (game.sessionScores[n] || 0) + p); }
+
+function displayScores(rs) {
+    if (!game.enableScoring) { document.getElementById('scoreCard').style.display = 'none'; return; }
+    document.getElementById('scoreCard').style.display = 'block';
+    document.getElementById('scoreBreakdown').innerHTML = Object.entries(rs).sort((a, b) => b[1] - a[1]).map(([n, p]) => '<div class="score-item"><span>' + (game.dongaIndices.includes(game.players.indexOf(n)) ? '🕵️' : '👤') + ' ' + n + '</span><span class="score-item-points ' + (p > 0 ? 'positive' : '') + '">' + (p > 0 ? '+' : '') + p + '</span></div>').join('');
+}
+
+function displayLeaderboard() {
+    document.getElementById('leaderboardRound').textContent = game.roundNumber;
+    document.getElementById('leaderboard').innerHTML = Object.entries(game.sessionScores).sort((a, b) => b[1] - a[1]).map(([n, p], i) => '<div class="leaderboard-item ' + (i === 0 ? 'gold' : i === 1 ? 'silver' : i === 2 ? 'bronze' : '') + '"><div class="leaderboard-rank">' + (i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : (i + 1)) + '</div><div class="leaderboard-name">' + n + '</div><div class="leaderboard-score">' + p + ' pts</div></div>').join('');
+}
+
+function toggleScoringHelp() { const box = document.getElementById('scoringHelpBox'); box.style.display = box.style.display === 'none' ? 'block' : 'none'; }
+
+// RESULTS
+function showResults() {
+    const counts = {}; game.players.forEach((_, i) => counts[i] = 0);
+    Object.values(game.votes).forEach(v => { if (v >= 0) counts[v]++; });
+    let max = 0, mostVoted = [];
+    Object.entries(counts).forEach(([i, c]) => { if (c > max) { max = c; mostVoted = [parseInt(i)]; } else if (c === max && c > 0) mostVoted.push(parseInt(i)); });
+    const crewWins = mostVoted.length === 1 && game.dongaIndices.includes(mostVoted[0]);
+    const roundScores = calculateScores(crewWins);
+    if (game.enableScoring) updateSessionScores(roundScores);
+    game.sessionStats.totalRounds++; if (crewWins) { game.sessionStats.crewWins++; playSound('victory'); showConfetti(); } else { game.sessionStats.dongaWins++; playSound('fail'); }
+    vibrate(crewWins ? [100, 50, 100] : [200]);
+    game.roundHistory.push({ round: game.roundNumber, word: game.secretWord, category: game.categoryName, crewWins, dongas: game.dongaIndices.map(i => game.players[i]), scores: { ...roundScores } });
+    document.getElementById('resultsOutcome').textContent = crewWins ? '🎉 Crew Wins!' : '🕵️ Donga Wins!';
+    document.getElementById('resultsOutcome').className = 'results-outcome ' + (crewWins ? 'crew-win' : 'donga-win');
+    document.getElementById('resultsOutcome').style.color = '';
+    document.getElementById('resultsSub').textContent = crewWins ? 'Donga was caught!' : 'Donga escaped!';
+    document.getElementById('resultsWord').textContent = game.secretWord;
+    document.getElementById('resultsDongas').innerHTML = game.dongaIndices.map(i => '<span class="results-player donga">' + game.players[i] + '</span>').join('');
+    document.getElementById('resultsCrew').innerHTML = game.players.filter((_, i) => !game.dongaIndices.includes(i)).map(p => '<span class="results-player crew">' + p + '</span>').join('');
+    displayScores(roundScores); displayLeaderboard(); updateStats(crewWins); showScreen('resultsScreen');
+    
+    // Update live stats for spectators
+    updateLiveStats();
+}
+
+function playAgain() {
+    playSound('tap'); game.roundNumber++;
+    document.getElementById('currentRound').textContent = game.roundNumber;
+    const catKey = game.category === 'random' ? Object.keys(categories)[Math.floor(Math.random() * Object.keys(categories).length)] : game.category;
+    game.secretWord = getSmartWord(catKey); game.categoryName = categories[catKey].name;
+    game.dongaIndices = [...Array(game.players.length).keys()].sort(() => Math.random() - 0.5).slice(0, game.dongaCount);
+    game.revealedPlayers = []; game.votes = {}; game.votedPlayers = []; game.selectedVote = null; game.revealTapState = 0;
+    showRevealList(); showScreen('revealScreen');
+}
+
+function endSession() {
+    playSound('tap');
+    if (game.roundHistory.length === 0) { resetSession(); showScreen('homeScreen'); return; }
+    const sorted = Object.entries(game.sessionScores).sort((a, b) => b[1] - a[1]);
+    if (sorted.length > 0) { document.getElementById('finalWinner').textContent = sorted[0][0]; document.getElementById('finalScore').textContent = sorted[0][1] + ' points'; }
+    let awards = []; if (sorted.length > 0) awards.push({ icon: '🏆', title: 'Champion', name: sorted[0][0] });
+    const dongaStats = {}; game.roundHistory.forEach(r => r.dongas.forEach(d => { if (!dongaStats[d]) dongaStats[d] = { escapes: 0 }; if (!r.crewWins) dongaStats[d].escapes++; }));
+    const bestDonga = Object.entries(dongaStats).sort((a, b) => b[1].escapes - a[1].escapes)[0];
+    if (bestDonga && bestDonga[1].escapes > 0) awards.push({ icon: '🕵️', title: 'Master Donga', name: bestDonga[0] + ' (' + bestDonga[1].escapes + ')' });
+    document.getElementById('awardsSection').innerHTML = awards.map(a => '<div class="award-item"><div class="award-icon">' + a.icon + '</div><div class="award-info"><div class="award-title">' + a.title + '</div><div class="award-name">' + a.name + '</div></div></div>').join('') || '<p style="color:var(--text-muted);text-align:center;">Play more rounds!</p>';
+    document.getElementById('finalLeaderboard').innerHTML = sorted.map(([n, p], i) => '<div class="leaderboard-item ' + (i === 0 ? 'gold' : i === 1 ? 'silver' : i === 2 ? 'bronze' : '') + '"><div class="leaderboard-rank">' + (i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : (i + 1)) + '</div><div class="leaderboard-name">' + n + '</div><div class="leaderboard-score">' + p + '</div></div>').join('');
+    document.getElementById('finalStatsGrid').innerHTML = '<div class="stat-card"><div class="stat-value">' + game.sessionStats.totalRounds + '</div><div class="stat-label">Rounds</div></div><div class="stat-card"><div class="stat-value">' + game.sessionStats.crewWins + '-' + game.sessionStats.dongaWins + '</div><div class="stat-label">Crew-Donga</div></div>';
+    showScreen('endGameScreen');
+}
+
+function resetSession() { game.sessionActive = false; game.roundNumber = 1; game.sessionScores = {}; game.roundHistory = []; game.sessionStats = { crewWins: 0, dongaWins: 0, totalRounds: 0 }; }
+
+// QR CODE GENERATOR (Simple implementation)
+function generateQRCode(text) {
+    const canvas = document.getElementById('qrCanvas');
+    const ctx = canvas.getContext('2d');
+    const size = 200;
+    canvas.width = size; canvas.height = size;
+    
+    // Create QR-like pattern (simplified - in production use qrcode.js library)
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, size, size);
+    
+    // Generate pattern from text hash
+    let hash = 0;
+    for (let i = 0; i < text.length; i++) hash = ((hash << 5) - hash) + text.charCodeAt(i);
+    
+    const cellSize = 8;
+    const cells = Math.floor(size / cellSize);
+    ctx.fillStyle = '#000';
+    
+    // Position patterns (corners)
+    const drawPositionPattern = (x, y) => {
+        ctx.fillRect(x, y, cellSize * 7, cellSize * 7);
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(x + cellSize, y + cellSize, cellSize * 5, cellSize * 5);
+        ctx.fillStyle = '#000';
+        ctx.fillRect(x + cellSize * 2, y + cellSize * 2, cellSize * 3, cellSize * 3);
+    };
+    
+    drawPositionPattern(0, 0);
+    ctx.fillStyle = '#000'; drawPositionPattern(size - cellSize * 7, 0);
+    ctx.fillStyle = '#000'; drawPositionPattern(0, size - cellSize * 7);
+    
+    // Data pattern
+    ctx.fillStyle = '#000';
+    for (let i = 0; i < cells; i++) {
+        for (let j = 0; j < cells; j++) {
+            if (i < 8 && j < 8) continue;
+            if (i < 8 && j > cells - 9) continue;
+            if (i > cells - 9 && j < 8) continue;
+            const idx = i * cells + j;
+            if ((hash + idx * 17) % 3 === 0) {
+                ctx.fillRect(j * cellSize, i * cellSize, cellSize - 1, cellSize - 1);
+            }
+        }
+    }
+}
+
+function getStatsURL() {
+    const data = {
+        r: game.roundNumber,
+        s: game.sessionScores,
+        c: game.sessionStats.crewWins,
+        d: game.sessionStats.dongaWins,
+        h: game.roundHistory.map(r => ({ r: r.round, w: r.word, cw: r.crewWins, dg: r.dongas })),
+        t: Date.now()
+    };
+    return window.location.href.split('?')[0] + '?stats=' + btoa(encodeURIComponent(JSON.stringify(data)));
+}
+
+function showLiveStats() {
+    showLiveQR();
+}
+
+function copyStatsLink() {
+    copyLiveLink();
+}
+
+function shareStats() {
+    shareLiveStats();
+}
+
+function shareEndGameStats() {
+    const sorted = Object.entries(game.sessionScores).sort((a, b) => b[1] - a[1]);
+    const text = '🎭 Donga Atta - Game Over!\n\n👑 Winner: ' + (sorted[0] ? sorted[0][0] : 'N/A') + '\n\n📊 Final:\n' + sorted.map(([n, p], i) => (i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : (i + 1) + '.') + ' ' + n + ': ' + p).join('\n') + '\n\n' + game.sessionStats.totalRounds + ' rounds • Crew ' + game.sessionStats.crewWins + '-' + game.sessionStats.dongaWins + ' Donga';
+    if (navigator.share) navigator.share({ title: 'Donga Atta Results', text });
+    else navigator.clipboard.writeText(text).then(() => showToast('Copied!', 'success'));
+}
+
+// STATS VIEW PAGE
+function showStatsView(data) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('statsViewScreen').classList.add('active');
+    document.getElementById('statsViewRound').textContent = 'Round ' + data.r;
+    
+    // Leaderboard
+    const sorted = Object.entries(data.s).sort((a, b) => b[1] - a[1]);
+    document.getElementById('statsViewLeaderboard').innerHTML = sorted.map(([n, p], i) => '<div class="leaderboard-item ' + (i === 0 ? 'gold' : i === 1 ? 'silver' : i === 2 ? 'bronze' : '') + '"><div class="leaderboard-rank">' + (i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : (i + 1)) + '</div><div class="leaderboard-name">' + n + '</div><div class="leaderboard-score">' + p + ' pts</div></div>').join('');
+    
+    // Stats grid
+    document.getElementById('statsViewGrid').innerHTML = '<div class="stat-card"><div class="stat-value">' + data.r + '</div><div class="stat-label">Rounds</div></div><div class="stat-card"><div class="stat-value">' + data.c + '-' + data.d + '</div><div class="stat-label">Crew-Donga</div></div><div class="stat-card"><div class="stat-value">' + sorted.length + '</div><div class="stat-label">Players</div></div><div class="stat-card"><div class="stat-value">' + (data.r > 0 ? Math.round(data.c / data.r * 100) : 0) + '%</div><div class="stat-label">Crew Win %</div></div>';
+    
+    // Round history
+    if (data.h && data.h.length > 0) {
+        document.getElementById('statsViewHistoryCard').style.display = 'block';
+        document.getElementById('statsViewHistory').innerHTML = data.h.slice().reverse().map(r => '<div class="round-item"><div class="round-header"><span class="round-num">Round ' + r.r + '</span><span class="round-result ' + (r.cw ? 'crew' : 'donga') + '">' + (r.cw ? '✓ Crew' : '✗ Donga') + '</span></div><div class="round-word">"' + r.w + '" • 🕵️ ' + r.dg.join(', ') + '</div></div>').join('');
+    }
+}
+
+function refreshStats() {
+    playSound('tap');
+    showToast('Ask host for new QR code to get latest stats', 'success');
+}
+
+// ROUND HISTORY
+function showRoundHistory() {
+    playSound('tap');
+    document.getElementById('roundHistoryList').innerHTML = game.roundHistory.length > 0 ? game.roundHistory.slice().reverse().map(r => '<div class="round-item"><div class="round-header"><span class="round-num">Round ' + r.round + '</span><span class="round-result ' + (r.crewWins ? 'crew' : 'donga') + '">' + (r.crewWins ? '✓ Crew' : '✗ Donga') + '</span></div><div class="round-word">📂 ' + r.category + ' • "' + r.word + '"</div><div class="round-word">🕵️ ' + r.dongas.join(', ') + '</div></div>').join('') : '<p style="text-align:center;color:var(--text-muted);">No rounds yet</p>';
+    showScreen('roundHistoryScreen');
+}
+
+// GLOBAL STATS
+function loadAllStats() {
+    try {
+        const s = JSON.parse(localStorage.getItem(STORAGE_KEY + '_stats')) || { games: 0, crew: 0, donga: 0 };
+        document.getElementById('statGames').textContent = s.games;
+        document.getElementById('statCrewWins').textContent = s.crew;
+        document.getElementById('statDongaWins').textContent = s.donga;
+        document.getElementById('statRate').textContent = s.games ? Math.round(s.crew / s.games * 100) + '%' : '0%';
+    } catch {}
+    const h = getWordHistory(); let t = 0; Object.values(h).forEach(a => t += a.length);
+    document.getElementById('wordHistoryInfo').textContent = t + ' words in cooldown';
+}
+
+function updateStats(crewWins) {
+    try {
+        const s = JSON.parse(localStorage.getItem(STORAGE_KEY + '_stats')) || { games: 0, crew: 0, donga: 0 };
+        s.games++; if (crewWins) s.crew++; else s.donga++;
+        localStorage.setItem(STORAGE_KEY + '_stats', JSON.stringify(s));
+    } catch {}
+}
+
+function clearWordHistory() { if (confirm('Clear word history?')) { localStorage.removeItem(STORAGE_KEY + '_history'); loadAllStats(); showToast('Cleared!', 'success'); } }
+function clearAllData() { if (confirm('Clear ALL data?')) { localStorage.clear(); loadAllStats(); updateCustomWordCount(); showToast('Cleared!', 'success'); } }
+
+// CUSTOM WORDS
+function showCustomWordsModal() {
+    playSound('tap');
+    renderCustomWordList();
+    document.getElementById('customWordsModal').style.display = 'flex';
+}
+
+function hideCustomWordsModal() {
+    document.getElementById('customWordsModal').style.display = 'none';
+    populateCategories(); // Refresh categories
+    updateCustomWordCount();
+}
+
+function renderCustomWordList() {
+    const words = getCustomWords();
+    document.getElementById('customWordListCount').textContent = words.length;
+    document.getElementById('customWordList').innerHTML = words.length > 0 ? words.map((w, i) => '<div class="custom-word-item"><span class="custom-word-text">' + w + '</span><button class="custom-word-remove" onclick="removeCustomWord(' + i + ')">×</button></div>').join('') : '<p style="color:var(--text-muted);text-align:center;padding:20px;">No custom words yet</p>';
+}
+
+function addCustomWord(e) {
+    e.preventDefault();
+    const input = document.getElementById('customWordInput');
+    const word = input.value.trim();
+    if (!word || word.length > 30) return;
+    const words = getCustomWords();
+    if (words.includes(word)) { showToast('Word already exists!', 'error'); return; }
+    words.push(word);
+    saveCustomWords(words);
+    input.value = '';
+    renderCustomWordList();
+    showToast('Added: ' + word, 'success');
+}
+
+function removeCustomWord(idx) {
+    const words = getCustomWords();
+    const removed = words.splice(idx, 1);
+    saveCustomWords(words);
+    renderCustomWordList();
+    showToast('Removed: ' + removed, 'success');
+}
+
+function updateCustomWordCount() {
+    const count = getCustomWords().length;
+    const el = document.getElementById('customWordCount');
+    if (el) el.textContent = count + ' words added' + (count >= 3 ? ' ✓' : ' (need 3+)');
+}
+
+// AVATAR SYSTEM
+let currentAvatarPlayer = null;
+
+function showAvatarPicker(playerName, mode) {
+    playSound('tap');
+    currentAvatarPlayer = { name: playerName, mode: mode };
+    document.getElementById('avatarPlayerName').textContent = playerName;
+    const currentAvatar = game.playerAvatars[playerName] || '';
+    document.getElementById('avatarGrid').innerHTML = avatarOptions.map(a => '<div class="avatar-option ' + (a === currentAvatar ? 'selected' : '') + '" onclick="selectAvatar(\'' + a + '\')">' + a + '</div>').join('');
+    document.getElementById('avatarModal').style.display = 'flex';
+}
+
+function hideAvatarModal() {
+    document.getElementById('avatarModal').style.display = 'none';
+    if (currentAvatarPlayer) renderPlayerList(currentAvatarPlayer.mode);
+}
+
+function selectAvatar(emoji) {
+    playSound('tap');
+    if (currentAvatarPlayer) {
+        game.playerAvatars[currentAvatarPlayer.name] = emoji;
+        document.querySelectorAll('.avatar-option').forEach(el => el.classList.toggle('selected', el.textContent === emoji));
+    }
+}
+
+function clearAvatar() {
+    playSound('tap');
+    if (currentAvatarPlayer) {
+        delete game.playerAvatars[currentAvatarPlayer.name];
+        document.querySelectorAll('.avatar-option').forEach(el => el.classList.remove('selected'));
+    }
+    hideAvatarModal();
+}
+
+// INIT
+function init() {
+    // Register service worker for PWA
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js')
+            .then(reg => console.log('SW registered:', reg.scope))
+            .catch(err => console.log('SW registration failed:', err));
+    }
+    
+    populateCategories();
+    loadSettings();
+    loadAllStats();
+    updateCustomWordCount();
+    
+    // Check for live stats view mode
+    const urlParams = new URLSearchParams(window.location.search);
+    const sessionCode = urlParams.get('live');
+    if (sessionCode) {
+        startLiveStatsViewer(sessionCode);
+        return;
+    }
+    
+    // Legacy stats view (old links still work)
+    const statsParam = urlParams.get('stats');
+    if (statsParam) {
+        try {
+            const data = JSON.parse(decodeURIComponent(atob(statsParam)));
+            showStatsView(data);
+            return;
+        } catch (e) { console.error('Invalid stats data'); }
+    }
+    
+    // Apply saved theme
+    if (settings.theme && settings.theme !== 'dark') {
+        document.documentElement.setAttribute('data-theme', settings.theme);
+    }
+}
+
+// SESSION CODE SYSTEM FOR LIVE STATS
+let liveSession = {
+    code: null,
+    isHost: false,
+    broadcastChannel: null,
+    lastUpdate: null
+};
+
+function generateSessionCode() {
+    const words = ['TIGER', 'LION', 'EAGLE', 'COBRA', 'PANDA', 'SHARK', 'DRAGON', 'PHOENIX', 'WOLF', 'FALCON', 'CHEETAH', 'RHINO', 'MANGO', 'LOTUS', 'PEACOCK', 'DONGA'];
+    const word = words[Math.floor(Math.random() * words.length)];
+    const num = Math.floor(1000 + Math.random() * 9000);
+    return word + '-' + num;
+}
+
+function startLiveSession() {
+    if (!liveSession.code) {
+        liveSession.code = generateSessionCode();
+        liveSession.isHost = true;
+        
+        // Use BroadcastChannel for same-device communication
+        try {
+            liveSession.broadcastChannel = new BroadcastChannel('donga-atta-' + liveSession.code);
+        } catch(e) {
+            console.log('BroadcastChannel not supported');
+        }
+        
+        // Also save to localStorage for cross-tab sync
+        updateLiveStats();
+    }
+    return liveSession.code;
+}
+
+function updateLiveStats() {
+    if (!liveSession.code || !game.sessionActive) return;
+    
+    const statsData = {
+        code: liveSession.code,
+        round: game.roundNumber,
+        scores: game.sessionScores,
+        crewWins: game.sessionStats.crewWins,
+        dongaWins: game.sessionStats.dongaWins,
+        totalRounds: game.sessionStats.totalRounds,
+        history: game.roundHistory.slice(-10),
+        players: game.players,
+        avatars: game.playerAvatars,
+        timestamp: Date.now()
+    };
+    
+    // Save to localStorage
+    localStorage.setItem('donga-live-' + liveSession.code, JSON.stringify(statsData));
+    
+    // Broadcast to other tabs/windows
+    if (liveSession.broadcastChannel) {
+        liveSession.broadcastChannel.postMessage(statsData);
+    }
+    
+    liveSession.lastUpdate = Date.now();
+}
+
+function getLiveStatsURL() {
+    if (!liveSession.code) startLiveSession();
+    const baseUrl = window.location.href.split('?')[0];
+    return baseUrl + '?live=' + liveSession.code;
+}
+
+function shareLiveStats() {
+    playSound('tap');
+    const code = startLiveSession();
+    const url = getLiveStatsURL();
+    const text = '🎭 Donga Atta Live Stats\n\n📺 Session: ' + code + '\n\n👆 Open link to watch live scores!';
+    
+    if (navigator.share) {
+        navigator.share({ title: 'Donga Atta Live', text, url });
+    } else {
+        navigator.clipboard.writeText(url).then(() => showToast('Link copied! Code: ' + code, 'success'));
+    }
+}
+
+function showLiveQR() {
+    playSound('tap');
+    const code = startLiveSession();
+    const url = getLiveStatsURL();
+    document.getElementById('liveSessionCode').textContent = code;
+    document.getElementById('liveStatsUrl').textContent = url;
+    
+    // Generate QR code
+    const qr = generateQRCode(url);
+    document.getElementById('liveQRCode').innerHTML = qr;
+    
+    document.getElementById('liveQRModal').style.display = 'flex';
+}
+
+function hideLiveQRModal() {
+    document.getElementById('liveQRModal').style.display = 'none';
+}
+
+function copyLiveLink() {
+    playSound('tap');
+    navigator.clipboard.writeText(getLiveStatsURL()).then(() => showToast('Link copied!', 'success'));
+}
+
+// LIVE STATS VIEWER (for spectators)
+let viewerInterval = null;
+
+function startLiveStatsViewer(code) {
+    liveSession.code = code;
+    liveSession.isHost = false;
+    
+    // Show viewer screen
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('liveViewerScreen').classList.add('active');
+    document.getElementById('viewerSessionCode').textContent = code;
+    
+    // Try to connect via BroadcastChannel
+    try {
+        liveSession.broadcastChannel = new BroadcastChannel('donga-atta-' + code);
+        liveSession.broadcastChannel.onmessage = (e) => {
+            updateViewerDisplay(e.data);
+        };
+    } catch(e) {
+        console.log('BroadcastChannel not supported');
+    }
+    
+    // Poll localStorage for updates
+    refreshViewerStats();
+    viewerInterval = setInterval(refreshViewerStats, 2000);
+}
+
+function refreshViewerStats() {
+    const data = localStorage.getItem('donga-live-' + liveSession.code);
+    if (data) {
+        try {
+            updateViewerDisplay(JSON.parse(data));
+        } catch(e) {}
+    }
+}
+
+function updateViewerDisplay(data) {
+    if (!data) {
+        document.getElementById('viewerContent').innerHTML = '<div style="text-align:center;padding:40px;"><div style="font-size:3rem;margin-bottom:20px;">⏳</div><p style="color:var(--text-muted);">Waiting for host to start game...</p><p style="color:var(--text-muted);font-size:.85rem;margin-top:10px;">Make sure you\'re on the same device/network as host</p></div>';
+        return;
+    }
+    
+    const sorted = Object.entries(data.scores || {}).sort((a, b) => b[1] - a[1]);
+    const timeSince = data.timestamp ? Math.floor((Date.now() - data.timestamp) / 1000) : 0;
+    
+    let html = '<div class="live-header">';
+    html += '<div class="live-indicator"><span class="live-dot"></span> LIVE</div>';
+    html += '<div class="refresh-time">Updated ' + (timeSince < 5 ? 'just now' : timeSince + 's ago') + '</div>';
+    html += '</div>';
+    
+    html += '<div class="stats-view-round">Round ' + (data.round || 1) + '</div>';
+    
+    html += '<div class="stats-grid" style="margin:20px 0;">';
+    html += '<div class="stat-card"><div class="stat-value">' + (data.totalRounds || 0) + '</div><div class="stat-label">Rounds</div></div>';
+    html += '<div class="stat-card"><div class="stat-value">' + (data.crewWins || 0) + '-' + (data.dongaWins || 0) + '</div><div class="stat-label">Crew-Donga</div></div>';
+    html += '</div>';
+    
+    html += '<div class="card" style="margin-bottom:16px;"><div class="card-title">🏆 Leaderboard</div>';
+    if (sorted.length > 0) {
+        html += sorted.map(([name, pts], i) => {
+            const avatar = data.avatars && data.avatars[name] ? data.avatars[name] + ' ' : '';
+            return '<div class="leaderboard-item ' + (i === 0 ? 'gold' : i === 1 ? 'silver' : i === 2 ? 'bronze' : '') + '"><div class="leaderboard-rank">' + (i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : (i + 1)) + '</div><div class="leaderboard-name">' + avatar + name + '</div><div class="leaderboard-score">' + pts + ' pts</div></div>';
+        }).join('');
+    } else {
+        html += '<p style="text-align:center;color:var(--text-muted);padding:20px;">No scores yet</p>';
+    }
+    html += '</div>';
+    
+    // Recent rounds
+    if (data.history && data.history.length > 0) {
+        html += '<div class="card"><div class="card-title">📜 Recent Rounds</div>';
+        html += data.history.slice().reverse().slice(0, 5).map(r => '<div class="round-item"><div class="round-header"><span class="round-num">Round ' + r.round + '</span><span class="round-result ' + (r.crewWins ? 'crew' : 'donga') + '">' + (r.crewWins ? '✓ Crew' : '✗ Donga') + '</span></div><div class="round-word">"' + r.word + '" • 🕵️ ' + r.dongas.join(', ') + '</div></div>').join('');
+        html += '</div>';
+    }
+    
+    document.getElementById('viewerContent').innerHTML = html;
+}
+
+function stopViewer() {
+    if (viewerInterval) clearInterval(viewerInterval);
+    if (liveSession.broadcastChannel) liveSession.broadcastChannel.close();
+    liveSession = { code: null, isHost: false, broadcastChannel: null, lastUpdate: null };
+    window.location.href = window.location.pathname;
+}
+
+// QR Code Generator (simple version)
+function generateQRCode(text) {
+    // Using a simple QR code API
+    return '<img class="qr-code" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(text) + '" alt="QR Code">';
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
